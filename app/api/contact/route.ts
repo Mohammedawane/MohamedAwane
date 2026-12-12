@@ -20,6 +20,7 @@ const COURSE_LABELS: Record<string, string> = {
   "tutorat-anglais":       "Tutorat Anglais",
   "tutorat-math":          "Tutorat Mathématiques",
   "anglais-vacances-ete":  "Pack Vacances — Anglais pour enfants",
+  "iso-22000":             "Lead Implementer ISO 22000:2018",
   "multiple":              "Plusieurs formations",
 };
 

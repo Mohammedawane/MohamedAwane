@@ -10,7 +10,7 @@ const courses = [
   "anglais-vacances-ete",
 ];
 
-const standalonePages = ["istqb", "istqb-ctal-ta", "istqb-ctal-tae"];
+const standalonePages = ["istqb", "istqb-ctal-ta", "istqb-ctal-tae", "iso-22000"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const langs = ["fr", "en"];
