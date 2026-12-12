@@ -14,7 +14,7 @@ export async function generateMetadata() {
     description:
       "Formation certifiante à distance Lead Implementer ISO 22000:2018 (SMSDA) : 3 jours en ligne les 3, 10 et 17 janvier 2027. Formateur avec 16 ans d'expérience. Première séance gratuite.",
     openGraph: {
-      title: "Lead Implementer ISO 22000:2018 — 1ʳᵉ séance gratuite",
+      title: "Formation certifiante Lead Implementer ISO 22000:2018 — 1ʳᵉ séance gratuite",
       description:
         "3 jours 100 % en ligne · HACCP, PRP, PRPO, CCP · Examen de certification le 24 janvier 2027 · 1450 DH.",
     },
@@ -22,9 +22,10 @@ export async function generateMetadata() {
 }
 
 const INFOS = [
+  { k: "Diplôme", v: "Certificat Lead Implementer" },
   { k: "Durée", v: "3 jours" },
   { k: "Dates", v: "3, 10 et 17 janvier 2027" },
-  { k: "Lieu", v: "100 % en ligne via Google Meet" },
+  { k: "Lieu", v: "En ligne (Google Meet)" },
   { k: "Examen", v: "24 janvier 2027" },
   { k: "Formateur", v: "16 ans d'expérience" },
   { k: "Prix", v: "1450 DH" },
@@ -102,6 +103,31 @@ const PROGRAMME = [
   },
 ];
 
+const METIERS = [
+  { i: "🛡️", t: "Responsable sécurité des aliments" },
+  { i: "✅", t: "Responsable qualité / QHSE" },
+  { i: "🔍", t: "Responsable HACCP" },
+  { i: "💼", t: "Consultant ISO 22000" },
+  { i: "📋", t: "Auditeur interne" },
+  { i: "🎤", t: "Formateur en sécurité alimentaire" },
+];
+
+const SECTEURS = [
+  "Industrie agroalimentaire",
+  "Restauration & hôtellerie",
+  "Grande distribution",
+  "Export & logistique du froid",
+  "Emballages alimentaires",
+  "Cabinets de conseil",
+];
+
+const ATOUTS = [
+  "Un certificat à valoriser sur votre CV et votre profil LinkedIn.",
+  "Une norme internationale : vos compétences sont utiles au Maroc comme partout en Afrique et ailleurs.",
+  "La possibilité d'exercer en freelance en accompagnant les entreprises vers la certification.",
+  "Une base solide pour évoluer vers FSSC 22000 et les audits de certification.",
+];
+
 const PUBLIC = [
   "Responsables qualité et sécurité alimentaire",
   "Responsables QHSE",
@@ -168,18 +194,22 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
             <span className="rounded-full bg-amber-500 px-4 py-1.5 text-xs font-bold uppercase tracking-wide">
               Première séance offerte
             </span>
-            <span className="rounded-full bg-white/15 px-4 py-1.5 text-xs font-medium backdrop-blur">Formation certifiante à distance</span>
+            <span className="rounded-full bg-white/15 px-4 py-1.5 text-xs font-medium backdrop-blur">100 % en ligne</span>
             <span className="rounded-full bg-white/15 px-4 py-1.5 text-xs font-medium backdrop-blur">Janvier 2027</span>
           </div>
+          <p className="mb-3 inline-flex items-center gap-2 rounded-lg border border-teal-300/40 bg-teal-400/10 px-3 py-1.5 text-sm font-bold text-teal-200">
+            🎓 Formation certifiante — certificat Lead Implementer
+          </p>
           <h1 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">
             Lead Implementer <span className="text-teal-300">ISO 22000:2018</span>
           </h1>
           <p className="mt-3 max-w-2xl text-lg font-medium text-teal-50 md:text-xl">
             Système de Management de la Sécurité des Denrées Alimentaires (SMSDA)
           </p>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/80">
-            Apprenez à mettre en place, déployer et améliorer un SMSDA conforme à ISO 22000 — HACCP, PRP, PRPO et CCP —
-            avec un formateur qui cumule 16 ans d&apos;expérience terrain. Testez gratuitement la première séance avant de vous engager.
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85">
+            Obtenez une <strong className="text-white">certification</strong>{" "}sur la norme internationale de référence en
+            sécurité des aliments — et ouvrez-vous les portes de l&apos;agroalimentaire, du conseil et de l&apos;audit.
+            Formé par un expert qui cumule 16 ans d&apos;expérience terrain. Testez gratuitement la première séance avant de vous engager.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#inscription" className="rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold shadow-lg transition hover:bg-amber-600">
@@ -194,7 +224,7 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
 
       {/* Key facts */}
       <section className="border-b border-gray-200 bg-gray-50">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-6 sm:grid-cols-4 lg:grid-cols-7">
           {INFOS.map((i) => (
             <div key={i.k} className="px-3 py-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">{i.k}</p>
@@ -216,6 +246,44 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
                 du <strong>dimanche 3 janvier 2027 (10h00 – 12h30)</strong>{" "}pour découvrir l&apos;expertise du formateur et sa
                 méthode. Si vous êtes convaincu, vous confirmez votre inscription pour la suite de la formation.
               </p>
+            </div>
+
+            {/* Débouchés */}
+            <div className="mb-12 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f2f52] to-[#1A4A7A] p-6 text-white md:p-8">
+              <p className="text-xs font-bold uppercase tracking-wider text-teal-300">🎓 Formation certifiante</p>
+              <h2 className="mt-2 text-2xl font-extrabold md:text-3xl">Une certification qui ouvre de nouveaux horizons</h2>
+              <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-base">
+                ISO 22000 est la norme internationale de référence pour la sécurité des denrées alimentaires. Industriels,
+                exportateurs et grands clients recherchent des profils capables de la mettre en œuvre. Avec le certificat
+                Lead Implementer, vous prouvez que vous en êtes capable.
+              </p>
+
+              <h3 className="mt-7 text-sm font-bold uppercase tracking-wide text-teal-200">Les métiers qui s&apos;ouvrent à vous</h3>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {METIERS.map((m) => (
+                  <div key={m.t} className="rounded-xl bg-white/10 p-3 backdrop-blur">
+                    <p className="text-xl" aria-hidden>{m.i}</p>
+                    <p className="mt-1 text-sm font-semibold leading-snug">{m.t}</p>
+                  </div>
+                ))}
+              </div>
+
+              <h3 className="mt-7 text-sm font-bold uppercase tracking-wide text-teal-200">Dans de nombreux secteurs</h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {SECTEURS.map((s) => (
+                  <span key={s} className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-white/90">{s}</span>
+                ))}
+              </div>
+
+              <ul className="mt-7 grid gap-3 sm:grid-cols-2">
+                {ATOUTS.map((a) => (
+                  <li key={a} className="flex items-start gap-3"><Check /><span className="text-sm text-white/90">{a}</span></li>
+                ))}
+              </ul>
+
+              <a href="#inscription" className="mt-7 inline-block rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold shadow-lg transition hover:bg-amber-600">
+                Je réserve ma séance gratuite
+              </a>
             </div>
 
             {/* Horaires */}
