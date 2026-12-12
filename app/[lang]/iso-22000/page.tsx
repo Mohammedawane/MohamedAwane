@@ -12,7 +12,7 @@ export async function generateMetadata() {
   return {
     title: "Lead Implementer ISO 22000:2018 — Formation certifiante en ligne | Nexo Skills",
     description:
-      "Formation certifiante à distance Lead Implementer ISO 22000:2018 (SMSDA) : 3 jours en ligne les 3, 10 et 17 janvier 2027. Formateur avec 16 ans d'expérience. Première séance gratuite.",
+      "Formation certifiante à distance Lead Implementer ISO 22000:2018 (SMSDA), en partenariat avec le cabinet Eco Responsables qui délivre le certificat. 3 jours en ligne les 3, 10 et 17 janvier 2027. Première séance gratuite.",
     openGraph: {
       title: "Formation certifiante Lead Implementer ISO 22000:2018 — 1ʳᵉ séance gratuite",
       description:
@@ -22,7 +22,7 @@ export async function generateMetadata() {
 }
 
 const INFOS = [
-  { k: "Diplôme", v: "Certificat Lead Implementer" },
+  { k: "Certificat", v: "Délivré par Eco Responsables" },
   { k: "Durée", v: "3 jours" },
   { k: "Dates", v: "3, 10 et 17 janvier 2027" },
   { k: "Lieu", v: "En ligne (Google Meet)" },
@@ -198,13 +198,17 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
             <span className="rounded-full bg-white/15 px-4 py-1.5 text-xs font-medium backdrop-blur">Janvier 2027</span>
           </div>
           <p className="mb-3 inline-flex items-center gap-2 rounded-lg border border-teal-300/40 bg-teal-400/10 px-3 py-1.5 text-sm font-bold text-teal-200">
-            🎓 Formation certifiante — certificat Lead Implementer
+            🎓 Formation certifiante — certificat délivré par le cabinet Eco Responsables
           </p>
           <h1 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">
             Lead Implementer <span className="text-teal-300">ISO 22000:2018</span>
           </h1>
           <p className="mt-3 max-w-2xl text-lg font-medium text-teal-50 md:text-xl">
             Système de Management de la Sécurité des Denrées Alimentaires (SMSDA)
+          </p>
+          <p className="mt-4 text-sm font-semibold text-white">
+            🤝 <span className="font-normal text-white/80">En partenariat avec le cabinet</span>{" "}Eco Responsables
+            <span className="font-normal text-white/80">{" "}— référence au Maroc en QHSE</span>
           </p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85">
             Obtenez une <strong className="text-white">certification</strong>{" "}sur la norme internationale de référence en
@@ -248,6 +252,28 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
               </p>
             </div>
 
+            {/* Partenariat */}
+            <div className="mb-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
+              <p className="text-xs font-bold uppercase tracking-wider text-teal-700">🤝 Une formation en partenariat</p>
+              <h2 className="mt-2 text-xl font-bold text-gray-900 md:text-2xl">Nexo Skills × Eco Responsables</h2>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700">
+                Cette formation est organisée en collaboration avec le <strong>cabinet Eco Responsables</strong>, un cabinet
+                très connu au Maroc pour son expertise dans le domaine <strong>QHSE</strong>{" "}(qualité, hygiène, sécurité,
+                environnement). C&apos;est Eco Responsables qui <strong>délivre le certificat</strong>{" "}aux participants ayant
+                réussi l&apos;examen.
+              </p>
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                <div className="rounded-xl bg-gray-50 p-4">
+                  <p className="text-sm font-bold text-[#1A4A7A]">Nexo Skills</p>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-600">Organisation de la formation en ligne, inscriptions et suivi des participants.</p>
+                </div>
+                <div className="rounded-xl bg-teal-50 p-4">
+                  <p className="text-sm font-bold text-teal-800">Eco Responsables</p>
+                  <p className="mt-1 text-xs leading-relaxed text-gray-600">Expertise QHSE, examen et délivrance du certificat Lead Implementer.</p>
+                </div>
+              </div>
+            </div>
+
             {/* Débouchés */}
             <div className="mb-12 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f2f52] to-[#1A4A7A] p-6 text-white md:p-8">
               <p className="text-xs font-bold uppercase tracking-wider text-teal-300">🎓 Formation certifiante</p>
@@ -255,7 +281,7 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
               <p className="mt-3 text-sm leading-relaxed text-white/80 md:text-base">
                 ISO 22000 est la norme internationale de référence pour la sécurité des denrées alimentaires. Industriels,
                 exportateurs et grands clients recherchent des profils capables de la mettre en œuvre. Avec le certificat
-                Lead Implementer, vous prouvez que vous en êtes capable.
+                Lead Implementer délivré par le cabinet Eco Responsables, vous prouvez que vous en êtes capable.
               </p>
 
               <h3 className="mt-7 text-sm font-bold uppercase tracking-wide text-teal-200">Les métiers qui s&apos;ouvrent à vous</h3>
@@ -376,9 +402,13 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
             {/* Certification */}
             <div className="mb-12 rounded-2xl border border-teal-200 bg-teal-50 p-6 md:p-8">
               <h2 className="mb-3 text-xl font-bold text-gray-900">📜 Certification des apprenants</h2>
+              <p className="mb-3 text-sm leading-relaxed text-gray-700">
+                Le certificat Lead Implementer ISO 22000:2018 est <strong>délivré par le cabinet Eco Responsables</strong>,
+                partenaire de cette formation.
+              </p>
               <p className="text-sm leading-relaxed text-gray-700">
                 Les exigences relatives à la certification des apprenants seront présentées aux participants intéressés avant le
-                démarrage de la formation, conformément à la procédure de certification de Nexo Skills. Examen le{" "}
+                démarrage de la formation, conformément à la procédure de certification d&apos;Eco Responsables. Examen le{" "}
                 <strong>24 janvier 2027</strong>. Les participants n&apos;ayant réussi ni l&apos;examen initial ni la session de
                 rattrapage recevront une attestation de formation.
               </p>

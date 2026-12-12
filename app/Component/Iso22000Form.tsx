@@ -79,7 +79,7 @@ export default function Iso22000Form() {
   return (
     <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg">
       <div className="bg-gradient-to-r from-teal-500 to-[#1A4A7A] px-6 py-5 text-white">
-        <p className="text-xs font-bold uppercase tracking-wider text-teal-100">🎓 Formation certifiante</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-teal-100">🎓 Certificat délivré par Eco Responsables</p>
         <p className="mt-1 text-lg font-extrabold">Réservez votre 1ʳᵉ séance gratuite</p>
         <p className="mt-1 text-sm text-teal-50">
           Puis 1450 DH si la formation vous convient
