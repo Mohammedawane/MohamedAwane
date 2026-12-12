@@ -73,8 +73,8 @@ export default function Iso22000Form() {
   }
 
   const input =
-    "w-full rounded-lg border border-gray-300 px-3.5 py-3 text-base text-gray-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20";
-  const label = "mb-1.5 block text-sm font-semibold text-gray-700";
+    "w-full rounded-lg border border-gray-300 px-3.5 py-3 text-base text-gray-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 lg:py-2.5 lg:text-sm";
+  const label = "mb-1.5 block text-sm font-semibold text-gray-700 lg:mb-1";
 
   return (
     <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg">
@@ -86,7 +86,7 @@ export default function Iso22000Form() {
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4 p-6">
+      <form onSubmit={handleSubmit} className="space-y-4 p-6 lg:space-y-3 lg:p-5">
         <div>
           <label htmlFor="name" className={label}>Nom complet</label>
           <input id="name" name="name" required autoComplete="name" className={input} placeholder="Prénom Nom" />
@@ -112,11 +112,17 @@ export default function Iso22000Form() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-amber-500 px-4 py-4 text-base font-bold text-white shadow transition hover:bg-amber-600 disabled:opacity-60"
+          className="w-full rounded-lg bg-amber-500 px-4 py-4 text-base font-bold lg:py-3 text-white shadow transition hover:bg-amber-600 disabled:opacity-60"
         >
           {loading ? "Envoi en cours…" : "Réserver ma séance gratuite"}
         </button>
         <p className="text-center text-xs text-gray-500">Gratuit · Sans engagement · Réponse sous 24 h</p>
+        <p className="text-center text-xs text-gray-500">
+          Une question ?{" "}
+          <a href="https://wa.me/212788521630" target="_blank" rel="noopener noreferrer" className="font-semibold text-green-700 hover:underline">
+            WhatsApp +212 788 521 630
+          </a>
+        </p>
       </form>
     </div>
   );

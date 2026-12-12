@@ -327,17 +327,20 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
                   </details>
                 ))}
               </div>
+              <div className="mt-6 rounded-xl border border-gray-200 p-5 text-sm text-gray-600">
+                <p className="font-semibold text-gray-900">Une autre question ?</p>
+                <p className="mt-2">📲 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-teal-700 hover:underline">{PHONE_DISPLAY}</a> (WhatsApp)</p>
+                <p>📧 <a href={`mailto:${EMAIL}`} className="inline-block py-1 text-teal-700 hover:underline">{EMAIL}</a></p>
+              </div>
             </div>
           </div>
 
           {/* Right column — form */}
-          <div id="inscription" className="order-first scroll-mt-20 lg:order-none lg:sticky lg:top-20 lg:self-start">
+          <div
+            id="inscription"
+            className="order-first scroll-mt-20 lg:order-none lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:self-start lg:overflow-y-auto"
+          >
             <Iso22000Form />
-            <div className="mt-4 rounded-xl border border-gray-200 p-4 text-sm text-gray-600">
-              <p className="font-semibold text-gray-900">Une question ?</p>
-              <p className="mt-1">📲 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-teal-700 hover:underline">{PHONE_DISPLAY}</a> (WhatsApp)</p>
-              <p className="mt-1">📧 <a href={`mailto:${EMAIL}`} className="text-teal-700 hover:underline">{EMAIL}</a></p>
-            </div>
           </div>
         </div>
       </div>
