@@ -221,13 +221,13 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
             {/* Horaires */}
             <div className="mb-12">
               <h2 className="mb-5 text-2xl font-bold text-gray-900">Horaires de chaque journée</h2>
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {[
                   { t: "Matin", h: "10h00 – 12h30" },
                   { t: "Pause déjeuner", h: "12h30 – 14h00" },
                   { t: "Après-midi", h: "14h00 – 16h30" },
                 ].map((s) => (
-                  <div key={s.t} className="rounded-xl border border-gray-200 p-5">
+                  <div key={s.t} className="rounded-xl border border-gray-200 p-3 sm:p-5">
                     <div className="mb-3 h-1 w-8 rounded-full bg-teal-500" />
                     <p className="text-sm font-bold text-gray-900">{s.t}</p>
                     <p className="text-sm text-gray-600">{s.h}</p>
@@ -331,7 +331,7 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
           </div>
 
           {/* Right column — form */}
-          <div id="inscription" className="scroll-mt-20 lg:sticky lg:top-20 lg:self-start">
+          <div id="inscription" className="order-first scroll-mt-20 lg:order-none lg:sticky lg:top-20 lg:self-start">
             <Iso22000Form />
             <div className="mt-4 rounded-xl border border-gray-200 p-4 text-sm text-gray-600">
               <p className="font-semibold text-gray-900">Une question ?</p>
