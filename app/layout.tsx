@@ -60,7 +60,7 @@ export default async function RootLayout({
         <FacebookPixel />
         {children}
         <a
-          href="https://wa.me/212641189785"
+          href="https://wa.me/212788521630"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp"

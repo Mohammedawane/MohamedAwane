@@ -347,7 +347,7 @@ export default function FormationEnroll({
                     ? `Remplissez le formulaire ci-dessous et envoyez ${altTransfer ? "une photo du reçu" : "le reçu"} via`
                     : `Fill in the form below and send ${altTransfer ? "a photo of the receipt" : "the receipt"} via`} WhatsApp</span>
                   <a
-                    href="https://wa.me/212641189785"
+                    href="https://wa.me/212788521630"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full shadow"
