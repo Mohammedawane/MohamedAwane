@@ -17,7 +17,7 @@ declare global {
 }
 
 // Public Meta Pixel ID (Nexo Skills Pixel). The env var can override it.
-const PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID || "1755679576263754";
+const PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID || "2624236444671046";
 
 export function fbTrack(event: string, params?: Record<string, unknown>) {
   if (typeof window !== "undefined" && typeof window.fbq === "function") {
