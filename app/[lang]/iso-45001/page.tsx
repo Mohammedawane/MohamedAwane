@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { hasLocale } from "../dictionaries";
 import IsoTrainingForm from "@/app/Component/IsoTrainingForm";
+import PreventionQuiz from "@/app/Component/PreventionQuiz";
 
 const PHONE_DISPLAY = "+212 788 521 630";
 const WHATSAPP_URL =
@@ -28,6 +29,27 @@ const INFOS = [
   { k: "Lieu", v: "En ligne (Google Meet)" },
   { k: "Examen", v: "23 janvier 2027" },
   { k: "Prix", v: "1450 DH" },
+];
+
+const OIT_URL = "https://www.ilo.org/fr/themes-et-secteurs/securite-et-sante-au-travail";
+
+const CHIFFRES = [
+  { n: "2,93 millions", t: "de travailleurs meurent chaque année de causes liées au travail" },
+  { n: "395 millions", t: "subissent chaque année un accident du travail non mortel" },
+];
+
+const AVANT_APRES = [
+  { avant: "On réagit après l'accident", apres: "Vous identifiez les dangers avant qu'ils ne blessent" },
+  { avant: "La sécurité repose sur une seule personne", apres: "Vous impliquez la direction et les travailleurs" },
+  { avant: "On corrige, puis le problème revient", apres: "Vous traitez les causes des incidents" },
+  { avant: "La norme semble abstraite", apres: "Vous reliez chaque exigence à une action concrète" },
+];
+
+const ETAPES = [
+  { d: "Aujourd'hui", t: "Réservez votre place", x: "Remplissez le formulaire. C'est gratuit et sans engagement." },
+  { d: "9 janvier, 10h00", t: "Essayez gratuitement", x: "Suivez la première séance sur Google Meet, puis décidez." },
+  { d: "9, 16 et 23 janvier", t: "Formez-vous", x: "Trois samedis en ligne, depuis chez vous ou votre bureau." },
+  { d: "23 janvier", t: "Passez l'évaluation", x: "En cas de réussite, Eco Responsables délivre votre certificat." },
 ];
 
 const COMPETENCES = [
@@ -174,10 +196,12 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
             <span className="rounded-full bg-white/15 px-4 py-1.5 text-xs font-medium backdrop-blur">Janvier 2027</span>
           </div>
           <h1 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">
-            Maîtrisez les exigences de l&apos;<span className="whitespace-nowrap text-teal-300">ISO 45001:2018</span>
+            Chaque accident évité commence par une personne formée.{" "}
+            <span className="text-teal-300">Et si c&apos;était vous ?</span>
           </h1>
           <p className="mt-3 max-w-2xl text-lg font-medium text-teal-50 md:text-xl">
-            Système de Management de la Santé et de la Sécurité au Travail (SMSST)
+            Formation <strong className="whitespace-nowrap">ISO 45001:2018</strong> : maîtrisez les exigences du management
+            de la santé et de la sécurité au travail (SMSST)
           </p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85">
             En 3 jours, apprenez à identifier les dangers, à évaluer les risques et à faire progresser la prévention
@@ -195,6 +219,26 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
               Poser une question sur WhatsApp
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Chiffres OIT */}
+      <section className="bg-[#0b2440] text-white">
+        <div className="mx-auto max-w-6xl px-5 py-8 md:py-10">
+          <div className="grid gap-6 sm:grid-cols-2">
+            {CHIFFRES.map((c) => (
+              <div key={c.n} className="border-l-4 border-amber-500 pl-4">
+                <p className="text-3xl font-extrabold text-amber-400 md:text-4xl">{c.n}</p>
+                <p className="mt-1 text-sm text-white/85 md:text-base">{c.t}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-5 text-xs text-white/60">
+            Dans le monde. Source :{" "}
+            <a href={OIT_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
+              Organisation internationale du Travail, 2023
+            </a>
+          </p>
         </div>
       </section>
 
@@ -224,6 +268,27 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
               </p>
             </div>
 
+            <PreventionQuiz />
+
+            {/* Avant / après */}
+            <div className="mb-12">
+              <h2 className="mb-5 text-2xl font-bold text-gray-900">Ce qui change avec l&apos;ISO 45001</h2>
+              <div className="space-y-3">
+                {AVANT_APRES.map((l) => (
+                  <div key={l.avant} className="grid overflow-hidden rounded-xl border border-gray-200 sm:grid-cols-2">
+                    <p className="bg-gray-50 p-4 text-sm text-gray-500">
+                      <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-gray-500">Avant</span>
+                      {l.avant}
+                    </p>
+                    <p className="bg-teal-50 p-4 text-sm font-semibold text-teal-900">
+                      <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-teal-700">Après</span>
+                      {l.apres}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {/* Compétences */}
             <div className="mb-12 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0f2f52] to-[#1A4A7A] p-6 text-white md:p-8">
               <h2 className="text-2xl font-extrabold md:text-3xl">Ce que vous apprendrez à faire</h2>
@@ -245,6 +310,21 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
               <a href="#inscription" className="mt-6 inline-block rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold shadow-lg transition hover:bg-amber-600">
                 Je réserve ma séance gratuite
               </a>
+            </div>
+
+            {/* Parcours */}
+            <div className="mb-12">
+              <h2 className="mb-6 text-2xl font-bold text-gray-900">Votre parcours en 4 étapes</h2>
+              <ol className="space-y-6 border-l-2 border-teal-200 pl-6">
+                {ETAPES.map((e, i) => (
+                  <li key={e.t} className="relative">
+                    <span className="absolute -left-[39px] flex h-7 w-7 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white">{i + 1}</span>
+                    <p className="text-xs font-bold uppercase tracking-wide text-teal-700">{e.d}</p>
+                    <p className="mt-0.5 text-base font-bold text-gray-900">{e.t}</p>
+                    <p className="text-sm text-gray-600">{e.x}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
 
             {/* Public */}
@@ -354,6 +434,13 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
                     <p className="mt-3 text-sm leading-relaxed text-gray-600">{f.a}</p>
                   </details>
                 ))}
+              </div>
+              <div className="mt-8 rounded-2xl bg-gradient-to-br from-[#0f2f52] to-teal-700 p-6 text-center text-white md:p-8">
+                <p className="text-xl font-extrabold md:text-2xl">Votre première séance vous attend</p>
+                <p className="mt-2 text-sm text-white/85">Samedi 9 janvier 2027, 10h00 (heure du Maroc). Gratuit et sans engagement.</p>
+                <a href="#inscription" className="mt-5 inline-block rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold shadow-lg transition hover:bg-amber-600">
+                  Réserver ma séance gratuite
+                </a>
               </div>
               <div className="mt-6 rounded-xl border border-gray-200 p-5 text-sm text-gray-600">
                 <p className="font-semibold text-gray-900">Une autre question ?</p>
