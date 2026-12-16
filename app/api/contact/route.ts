@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { escapeHtml, iso22000ConfirmationEmail } from "./iso22000-email";
+import { after, NextRequest, NextResponse } from "next/server";
+import { escapeHtml, isoConfirmationEmail } from "./iso-email";
 
 // Resend's shared test sender only delivers to the Resend account owner.
 // Set RESEND_FROM to an address on a verified domain to reach customers.
@@ -27,6 +27,7 @@ const COURSE_LABELS: Record<string, string> = {
   "tutorat-math":          "Tutorat Mathématiques",
   "anglais-vacances-ete":  "Pack Vacances — Anglais pour enfants",
   "iso-22000":             "Lead Implementer ISO 22000:2018",
+  "iso-45001":             "ISO 45001:2018 Santé et sécurité au travail",
   "multiple":              "Plusieurs formations",
 };
 
@@ -35,19 +36,25 @@ async function appendToSheet(data: {
   email: string;
   phone?: string;
   course?: string;
+  country?: string;
+  source?: string;
   message: string;
 }) {
   const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
   if (!webhookUrl) return;
   try {
-    await fetch(webhookUrl, {
+    const res = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         ...data,
         courseLabel: data.course ? (COURSE_LABELS[data.course] ?? data.course) : "Contact général",
       }),
+      signal: AbortSignal.timeout(25_000),
     });
+    // Apps Script answers 200 even on failure, so read the result itself.
+    const result = await res.json().catch(() => null);
+    if (!result?.ok) console.error("[contact] Google Sheets refused the row:", res.status, result?.error);
   } catch (err) {
     console.error("[contact] Google Sheets webhook failed:", err);
   }
@@ -67,7 +74,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Trop de demandes. Réessayez dans une minute." }, { status: 429 });
   }
   try {
-    const { name, email, phone, message, course } = await req.json();
+    const { name, email, phone, message, course, country, source } = await req.json();
     console.log("[contact] data:", { name, email, course });
 
     if (!name || !email) {
@@ -79,7 +86,8 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Email non configuré" }, { status: 500 });
     }
 
-    void appendToSheet({ name, email, phone, course, message });
+    // Runs after the response, so a slow sheet never delays the booking.
+    after(() => appendToSheet({ name, email, phone, course, country, source, message }));
 
     const { Resend } = await import("resend");
     const resend = new Resend(process.env.RESEND_API_KEY);
@@ -119,11 +127,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const confirmation = course === "iso-22000"
-      ? iso22000ConfirmationEmail(String(name))
-      : {
-          subject: "On a bien reçu votre message — Nexo Skills",
-          html: `
+    const confirmation = isoConfirmationEmail(course, String(name)) ?? {
+      subject: "On a bien reçu votre message — Nexo Skills",
+      html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;">
           <h2 style="color:#1e293b;">Message bien reçu ✓</h2>
           <p>Bonjour ${escapeHtml(String(name))},</p>
@@ -131,7 +137,7 @@ export async function POST(req: NextRequest) {
           <p style="color:#64748b;">L'équipe Nexo Skills</p>
         </div>
       `,
-        };
+    };
 
     // Resend returns errors instead of throwing. The request is already
     // recorded, so log the failure without failing the booking.

@@ -9,7 +9,14 @@ const COUNTRIES = [
   "Gabon", "Mauritanie", "Tunisie", "Algérie", "Autre",
 ];
 
-export default function Iso22000Form() {
+type Props = {
+  /** Course id sent to /api/contact, e.g. "iso-22000". */
+  course: string;
+  /** Short name shown to visitors, e.g. "ISO 22000". */
+  name: string;
+};
+
+export default function IsoTrainingForm({ course, name }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -21,6 +28,8 @@ export default function Iso22000Form() {
 
     const f = new FormData(e.currentTarget);
     const get = (k: string) => String(f.get(k) ?? "").trim();
+    const query = new URLSearchParams(window.location.search);
+    const fromFacebook = query.has("fbclid") || /facebook|instagram|^(fb|ig)$/i.test(query.get("utm_source") ?? "");
 
     try {
       const res = await fetch("/api/contact", {
@@ -30,7 +39,9 @@ export default function Iso22000Form() {
           name: get("name"),
           email: get("email"),
           phone: get("phone"),
-          course: "iso-22000",
+          course,
+          country: get("country"),
+          source: fromFacebook ? "Facebook" : "Site web",
           message: `Réservation de la première séance gratuite\nPays : ${get("country")}`,
         }),
       });
@@ -40,7 +51,7 @@ export default function Iso22000Form() {
         return;
       }
       setSent(true);
-      fbTrack("Lead", { content_name: "iso-22000", content_category: "seance-gratuite" });
+      fbTrack("Lead", { content_name: course, content_category: "seance-gratuite" });
     } catch {
       setError("Une erreur est survenue. Réessayez ou contactez-nous sur WhatsApp.");
     } finally {
@@ -61,7 +72,7 @@ export default function Iso22000Form() {
           Merci. Nous vous contactons sous 24 h sur WhatsApp pour vous envoyer le lien de la première séance gratuite. Un e-mail de confirmation vient aussi de vous être envoyé : pensez à regarder dans les onglets Promotions et Spam.
         </p>
         <a
-          href="https://wa.me/212788521630?text=Bonjour%2C%20je%20viens%20de%20r%C3%A9server%20la%20s%C3%A9ance%20gratuite%20ISO%2022000."
+          href={`https://wa.me/212788521630?text=${encodeURIComponent(`Bonjour, je viens de réserver la séance gratuite ${name}.`)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700"

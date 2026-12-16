@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { hasLocale } from "../dictionaries";
-import Iso22000Form from "@/app/Component/Iso22000Form";
+import IsoTrainingForm from "@/app/Component/IsoTrainingForm";
 
 const PHONE_DISPLAY = "+212 788 521 630";
 const WHATSAPP_URL =
@@ -438,7 +438,7 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
             id="inscription"
             className="order-first scroll-mt-20 lg:order-none lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:self-start lg:overflow-y-auto"
           >
-            <Iso22000Form />
+            <IsoTrainingForm course="iso-22000" name="ISO 22000" />
           </div>
         </div>
       </div>
