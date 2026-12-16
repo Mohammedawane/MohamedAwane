@@ -58,7 +58,7 @@ export default function Iso22000Form() {
         </div>
         <h3 className="mb-2 text-xl font-bold text-gray-900">Votre place est réservée !</h3>
         <p className="mb-6 text-sm leading-relaxed text-gray-600">
-          Merci. Nous vous contactons sous 24 h sur WhatsApp pour vous envoyer le lien de la première séance gratuite.
+          Merci. Nous vous contactons sous 24 h sur WhatsApp pour vous envoyer le lien de la première séance gratuite. Un e-mail de confirmation vient aussi de vous être envoyé : pensez à regarder dans les onglets Promotions et Spam.
         </p>
         <a
           href="https://wa.me/212788521630?text=Bonjour%2C%20je%20viens%20de%20r%C3%A9server%20la%20s%C3%A9ance%20gratuite%20ISO%2022000."

@@ -3,7 +3,8 @@ import { escapeHtml, iso22000ConfirmationEmail } from "./iso22000-email";
 
 // Resend's shared test sender only delivers to the Resend account owner.
 // Set RESEND_FROM to an address on a verified domain to reach customers.
-const FROM = process.env.RESEND_FROM || "Nexo Skills <onboarding@resend.dev>";
+const TEST_FROM = "Nexo Skills <onboarding@resend.dev>";
+const FROM = process.env.RESEND_FROM || TEST_FROM;
 
 const ipHits = new Map<string, { count: number; reset: number }>();
 function rateLimit(ip: string, max = 5, windowMs = 60_000): boolean {
@@ -85,8 +86,7 @@ export async function POST(req: NextRequest) {
     const notifyEmail = process.env.CONTACT_EMAIL ?? "awanemohammed@gmail.com";
     const courseLabel = course ? (COURSE_LABELS[course] ?? course) : null;
 
-    await resend.emails.send({
-      from: FROM,
+    const notification = {
       to: notifyEmail,
       replyTo: email,
       subject: courseLabel
@@ -102,7 +102,22 @@ export async function POST(req: NextRequest) {
           ${message ? `<p><strong>Message :</strong></p><p style="white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:8px;">${message}</p>` : ""}
         </div>
       `,
-    });
+    };
+
+    // Never lose a booking: if the custom sender is refused (for example the
+    // domain is not verified), notify the admin from the test sender instead.
+    let { error: adminError } = await resend.emails.send({ from: FROM, ...notification });
+    if (adminError && FROM !== TEST_FROM) {
+      console.error("[contact] expéditeur refusé, nouvel essai:", adminError.message);
+      ({ error: adminError } = await resend.emails.send({ from: TEST_FROM, ...notification }));
+    }
+    if (adminError) {
+      console.error("[contact] e-mail admin non envoyé:", adminError.message);
+      return NextResponse.json(
+        { error: "Votre demande n'a pas pu être envoyée. Contactez-nous sur WhatsApp." },
+        { status: 502 },
+      );
+    }
 
     const confirmation = course === "iso-22000"
       ? iso22000ConfirmationEmail(String(name))
