@@ -1,4 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { escapeHtml, iso22000ConfirmationEmail } from "./iso22000-email";
+
+// Resend's shared test sender only delivers to the Resend account owner.
+// Set RESEND_FROM to an address on a verified domain to reach customers.
+const FROM = process.env.RESEND_FROM || "Nexo Skills <onboarding@resend.dev>";
 
 const ipHits = new Map<string, { count: number; reset: number }>();
 function rateLimit(ip: string, max = 5, windowMs = 60_000): boolean {
@@ -81,7 +86,7 @@ export async function POST(req: NextRequest) {
     const courseLabel = course ? (COURSE_LABELS[course] ?? course) : null;
 
     await resend.emails.send({
-      from: "Nexo Skills <onboarding@resend.dev>",
+      from: FROM,
       to: notifyEmail,
       replyTo: email,
       subject: courseLabel
@@ -99,21 +104,31 @@ export async function POST(req: NextRequest) {
       `,
     });
 
-    await resend.emails.send({
-      from: "Nexo Skills <onboarding@resend.dev>",
-      to: email,
-      subject: "On a bien reçu votre message — Nexo Skills",
-      html: `
+    const confirmation = course === "iso-22000"
+      ? iso22000ConfirmationEmail(String(name))
+      : {
+          subject: "On a bien reçu votre message — Nexo Skills",
+          html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;">
           <h2 style="color:#1e293b;">Message bien reçu ✓</h2>
-          <p>Bonjour ${name},</p>
+          <p>Bonjour ${escapeHtml(String(name))},</p>
           <p>Merci pour votre message. Notre équipe l'a bien reçu et vous répondra dans les <strong>24 heures</strong>.</p>
           <p style="color:#64748b;">L'équipe Nexo Skills</p>
         </div>
       `,
-    });
+        };
 
-    console.log("[contact] emails envoyés");
+    // Resend returns errors instead of throwing. The request is already
+    // recorded, so log the failure without failing the booking.
+    const { error: clientError } = await resend.emails.send({
+      from: FROM,
+      to: email,
+      replyTo: "info@nexo-skills.com",
+      ...confirmation,
+    });
+    if (clientError) console.error("[contact] e-mail client non envoyé:", clientError.message);
+
+    console.log("[contact] demande traitée");
     return NextResponse.json({ ok: true });
   } catch (err) {
     const message = err instanceof Error ? err.message : "Unknown error";
