@@ -28,6 +28,7 @@ const INFOS = [
   { k: "Dates", v: "9, 16 et 23 janvier 2027" },
   { k: "Lieu", v: "En ligne (Google Meet)" },
   { k: "Examen", v: "23 janvier 2027" },
+  { k: "Formateur", v: "Expert du métier" },
   { k: "Prix", v: "1450 DH" },
 ];
 
@@ -205,7 +206,8 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
           </p>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85">
             En 3 jours, apprenez à identifier les dangers, à évaluer les risques et à faire progresser la prévention
-            dans votre organisation. <strong className="text-white">Assistez gratuitement à la première séance</strong>,
+            dans votre organisation, avec un expert qui a formé des cadres de grandes entreprises au Maroc et à
+            l&apos;international. <strong className="text-white">Assistez gratuitement à la première séance</strong>,
             puis décidez.
           </p>
           <p className="mt-4 text-sm font-semibold text-white">
@@ -244,7 +246,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
 
       {/* Key facts */}
       <section className="border-b border-gray-200 bg-gray-50">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px px-5 py-6 sm:grid-cols-4 lg:grid-cols-7">
           {INFOS.map((i) => (
             <div key={i.k} className="px-3 py-3">
               <p className="text-xs font-semibold uppercase tracking-wide text-teal-700">{i.k}</p>
@@ -269,6 +271,28 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
             </div>
 
             <PreventionQuiz />
+
+            {/* Formateur */}
+            <div className="mb-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
+              <p className="text-xs font-bold uppercase tracking-wider text-teal-700">Votre formateur</p>
+              <h2 className="mt-2 text-xl font-bold text-gray-900 md:text-2xl">
+                Apprenez avec un expert qui forme les cadres de grandes entreprises
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-gray-700 md:text-base">
+                Expert du métier, votre formateur a accompagné des cadres supérieurs de grandes entreprises, au Maroc et à
+                l&apos;international. Il met maintenant cette expérience à votre service.
+              </p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+                {["Une expertise métier", "Des cadres supérieurs formés", "Une expérience au Maroc et à l'international"].map((a) => (
+                  <li key={a} className="flex items-start gap-3 rounded-xl bg-teal-50 p-4">
+                    <Check /><span className="text-sm font-semibold text-teal-900">{a}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm text-gray-700">
+                Le meilleur moyen de le juger ? <a href="#inscription" className="font-bold text-teal-700 underline hover:text-teal-800">Assistez gratuitement à sa première séance</a>.
+              </p>
+            </div>
 
             {/* Avant / après */}
             <div className="mb-12">
@@ -414,10 +438,14 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
 
             {/* Certification & partenariat */}
             <div className="mb-12 rounded-2xl border border-teal-200 bg-teal-50 p-6 md:p-8">
-              <h2 className="mb-3 text-xl font-bold text-gray-900">📜 Votre certificat</h2>
+              <h2 className="mb-3 text-xl font-bold text-gray-900">📜 Un certificat qui atteste de vos compétences</h2>
               <p className="mb-3 text-sm leading-relaxed text-gray-700">
                 Nexo Skills organise cette formation avec le cabinet <strong>Eco Responsables</strong>, qui délivre le
                 certificat aux participants ayant réussi l&apos;évaluation du <strong>23 janvier 2027</strong>.
+              </p>
+              <p className="mb-3 text-sm leading-relaxed text-gray-700">
+                Ajoutez-le à votre CV et à votre profil LinkedIn : c&apos;est un atout pour valoriser votre expertise, viser de
+                nouvelles responsabilités et saisir de nouvelles opportunités professionnelles.
               </p>
               <p className="text-sm leading-relaxed text-gray-700">
                 Le processus de certification est communiqué aux personnes inscrites avant le début de la formation.

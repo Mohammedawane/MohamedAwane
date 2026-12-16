@@ -22,7 +22,7 @@ const TRAININGS: Record<string, IsoTraining> = {
     firstSession: "samedi 9 janvier 2027, de 10h00 à 12h30 (heure du Maroc)",
     firstSessionShort: "9 janvier",
     skills:
-      "Pendant la formation, vous apprendrez à comprendre et à appliquer les exigences de l'ISO 45001, de l'identification des dangers au traitement des incidents.",
+      "Pendant la formation, vous apprendrez à comprendre et à appliquer les exigences de l'ISO 45001, de l'identification des dangers au traitement des incidents, avec un expert qui a formé des cadres de grandes entreprises au Maroc et à l'international.",
     schedule: "Les séances ont lieu les 9, 16 et 23 janvier, et l'examen le 23 janvier.",
     question: "l'ISO 45001 ou la prévention des risques",
   },
