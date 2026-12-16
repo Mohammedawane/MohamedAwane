@@ -19,6 +19,9 @@ function rateLimit(ip: string, max = 5, windowMs = 60_000): boolean {
 const COURSE_LABELS: Record<string, string> = {
   "iso-22000": "Lead Implementer ISO 22000:2018",
   "iso-45001": "ISO 45001:2018 Santé et sécurité au travail",
+  "iso-9001": "ISO 9001:2015 (liste d'attente)",
+  "auditeur-interne-iso-9001": "Auditeur interne ISO 9001 (liste d'attente)",
+  "responsable-hse": "Responsable HSE (liste d'attente)",
 };
 
 async function appendToSheet(data: {

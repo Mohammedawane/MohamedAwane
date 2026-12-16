@@ -39,11 +39,20 @@ const REMOVED_PAGES = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return REMOVED_PAGES.map((page) => ({
-      source: `/:lang(fr|en)/${page}`,
-      destination: "/fr",
-      permanent: false,
-    }));
+    // Old addresses of trainings that are back come first: the first match wins.
+    const moved = { iso: "iso-9001", audit: "auditeur-interne-iso-9001", hse: "responsable-hse" };
+    return [
+      ...Object.entries(moved).map(([from, to]) => ({
+        source: `/:lang(fr|en)/formations/${from}`,
+        destination: `/fr/${to}`,
+        permanent: false,
+      })),
+      ...REMOVED_PAGES.map((page) => ({
+        source: `/:lang(fr|en)/${page}`,
+        destination: "/fr",
+        permanent: false,
+      })),
+    ];
   },
   async headers() {
     return [

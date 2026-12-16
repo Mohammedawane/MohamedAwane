@@ -5,6 +5,7 @@ import Navbar from "@/app/Component/Navbar";
 import Footer from "@/app/Component/Footer";
 import ContactForm from "@/app/Component/ContactForm";
 import FormationCards from "@/app/Component/FormationCards";
+import { UPCOMING } from "@/app/data/upcoming";
 
 const WHATSAPP_URL =
   "https://wa.me/212788521630?text=Bonjour%2C%20je%20souhaite%20des%20informations%20sur%20vos%20formations%20QHSE.";
@@ -89,6 +90,34 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
           <h2 className="text-2xl font-bold text-gray-900 md:text-4xl">Nos formations QHSE</h2>
           <p className="mb-8 mt-3 max-w-2xl text-gray-600">Inscriptions ouvertes pour les sessions de janvier 2027.</p>
           <FormationCards lang={lang} />
+
+          <h2 id="prochainement" className="mt-14 scroll-mt-24 text-xl font-bold text-gray-900 md:text-2xl">Prochainement</h2>
+          <p className="mb-6 mt-2 text-gray-600">Laissez vos coordonnées, nous vous écrirons dès l&apos;ouverture.</p>
+          <div className="grid gap-6 md:grid-cols-3">
+            {UPCOMING.map((f) => (
+              <article key={f.slug} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6">
+                <p className="text-sm font-medium text-teal-700">{f.domain}</p>
+                <h3 className="mt-1 text-lg font-bold text-gray-900">{f.name}</h3>
+                <p className="mb-5 mt-3 text-sm leading-relaxed text-gray-700">{f.description}</p>
+                <div className="mt-auto space-y-2 text-center">
+                  <a
+                    href={`/${lang}/${f.slug}#prevenir`}
+                    aria-label={`Me prévenir à l'ouverture : ${f.name}`}
+                    className="block rounded-lg border-2 border-[#1A4A7A] px-4 py-3 text-sm font-bold text-[#1A4A7A] transition hover:bg-[#1A4A7A] hover:text-white"
+                  >
+                    Me prévenir à l&apos;ouverture
+                  </a>
+                  <a
+                    href={`/${lang}/${f.slug}`}
+                    aria-label={`Voir le programme ${f.name}`}
+                    className="block rounded-lg px-4 py-3 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                  >
+                    Voir le programme
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

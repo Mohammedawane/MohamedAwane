@@ -1,5 +1,6 @@
 import Brand from "./Brand";
 import { FORMATIONS } from "@/app/data/formations";
+import { UPCOMING } from "@/app/data/upcoming";
 
 const EMAIL = "info@nexo-skills.com";
 
@@ -7,7 +8,10 @@ export default function Footer({ lang }: { lang: string }) {
   const columns = [
     {
       title: "Formations",
-      links: FORMATIONS.map((f) => ({ label: f.title, href: `/${lang}/${f.slug}` })),
+      links: [
+        ...FORMATIONS.map((f) => ({ label: f.title, href: `/${lang}/${f.slug}` })),
+        ...UPCOMING.map((f) => ({ label: `${f.name} (prochainement)`, href: `/${lang}/${f.slug}` })),
+      ],
     },
     {
       title: "Informations",

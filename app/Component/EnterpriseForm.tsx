@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { FORMATIONS } from "@/app/data/formations";
+import { UPCOMING } from "@/app/data/upcoming";
 
 const inputClass =
   "w-full rounded-xl border border-gray-200 bg-white p-4 text-gray-900 placeholder-gray-400 outline-none transition-all duration-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-100";
@@ -15,7 +16,7 @@ const INPUTS = [
 ];
 
 const SELECTS = [
-  { name: "training", label: "Formation souhaitée", options: [...FORMATIONS.map((f) => f.name), "Plusieurs formations", "Je ne sais pas encore"] },
+  { name: "training", label: "Formation souhaitée", options: [...[...FORMATIONS, ...UPCOMING].map((f) => f.name), "Plusieurs formations", "Je ne sais pas encore"] },
   { name: "teamSize", label: "Personnes à former", options: ["1 à 10", "11 à 50", "51 à 200", "Plus de 200"] },
 ];
 
