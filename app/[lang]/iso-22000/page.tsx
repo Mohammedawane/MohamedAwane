@@ -245,7 +245,7 @@ export default async function Iso22000Page({ params }: { params: Promise<{ lang:
               <h2 className="mb-2 text-xl font-bold text-gray-900">🎁 La première séance est gratuite</h2>
               <p className="text-sm leading-relaxed text-gray-700">
                 Nous voulons que vous jugiez par vous-même. Assistez <strong>gratuitement</strong> à la première séance
-                du <strong>dimanche 3 janvier 2027 (10h00 – 12h30)</strong>{" "}pour découvrir l&apos;expertise du formateur et sa
+                du <strong>dimanche 3 janvier 2027</strong>{" "}pour découvrir l&apos;expertise du formateur et sa
                 méthode. Si vous êtes convaincu, vous confirmez votre inscription pour la suite de la formation.
               </p>
             </div>
