@@ -5,7 +5,6 @@ type IsoTraining = {
   firstSessionShort: string;
   skills: string;
   schedule: string;
-  question: string;
 };
 
 const TRAININGS: Record<string, IsoTraining> = {
@@ -17,7 +16,6 @@ const TRAININGS: Record<string, IsoTraining> = {
     skills:
       "Pendant la formation, vous apprendrez à mettre en place un système ISO 22000, de l'analyse HACCP à la préparation des audits, avec un formateur qui a 16 ans d'expérience terrain.",
     schedule: "Les séances ont lieu les 3, 10 et 17 janvier, et l'examen le 24 janvier.",
-    question: "l'ISO 22000 ou le HACCP",
   },
   "iso-45001": {
     name: "ISO 45001",
@@ -27,7 +25,6 @@ const TRAININGS: Record<string, IsoTraining> = {
     skills:
       "Pendant la formation, vous apprendrez à comprendre et à appliquer les exigences de l'ISO 45001, de l'identification des dangers au traitement des incidents, avec un expert qui a formé des cadres de grandes entreprises au Maroc et à l'international.",
     schedule: "Les séances ont lieu les 9, 16 et 23 janvier, et l'examen le 23 janvier.",
-    question: "l'ISO 45001 ou la prévention des risques",
   },
 };
 
@@ -72,8 +69,6 @@ ${whatsappUrl}
 
 Sinon, vous pourrez décider après la première ${t.session}.
 
-Avez-vous déjà travaillé avec ${t.question} ? Répondez simplement à cet e-mail.
-
 À bientôt,
 L'équipe Nexo Skills
 +212 788 521 630`,
@@ -86,7 +81,6 @@ L'équipe Nexo Skills
         <p>${t.skills} ${t.schedule} En cas de réussite, le cabinet Eco Responsables vous délivre votre certificat.</p>
         <p>La formation complète coûte <strong>1450 DH</strong> (environ 87 500 XOF, 344 000 CDF ou 1 317 000 GNF), à régler par RIA ou MoneyGram.</p>
         <p>Si vous souhaitez déjà réserver votre place pour les 3 séances, <a href="${whatsappUrl}">écrivez-nous sur WhatsApp</a> et nous vous enverrons les instructions de paiement. Sinon, vous pourrez décider après la première ${t.session}.</p>
-        <p>Avez-vous déjà travaillé avec ${t.question} ? Répondez simplement à cet e-mail.</p>
         <p>À bientôt,<br>L'équipe Nexo Skills<br>+212 788 521 630</p>
       </div>
     `,
