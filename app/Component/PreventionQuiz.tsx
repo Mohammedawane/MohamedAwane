@@ -79,7 +79,7 @@ export default function PreventionQuiz() {
               Pendant la formation, vous apprendrez à appliquer cette logique aux risques de votre organisation.
             </p>
             <a href="#inscription" className="mt-4 inline-block rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold text-white shadow transition hover:bg-amber-600">
-              Réserver ma séance gratuite
+              Réserver ma journée gratuite
             </a>
           </div>
         )}

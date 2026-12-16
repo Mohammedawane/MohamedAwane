@@ -340,7 +340,7 @@ export default function FormationEnroll({
               </p>
               <ol className="space-y-1.5 text-orange-700">
                 <li>1. {isFr ? `Rendez-vous dans ${altTransfer?.locationFr ?? "un point CashPlus"}` : `Go to ${altTransfer?.locationEn ?? "a CashPlus location"}`}</li>
-                <li>2. {isFr ? "Effectuez un transfert au nom de" : "Transfer to the name of"} : <strong>Mohammed Awane</strong></li>
+                <li>2. {isFr ? "Demandez-nous le nom du bénéficiaire sur WhatsApp, puis effectuez le transfert" : "Ask us for the beneficiary name on WhatsApp, then make the transfer"}</li>
                 <li>3. {isFr ? "Montant" : "Amount"} : <strong>{price ?? "800 DH"}</strong></li>
                 <li className="flex items-center gap-2">
                   <span>4. {isFr

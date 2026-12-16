@@ -63,7 +63,7 @@ async function appendToSheet(data: {
 export async function GET() {
   return NextResponse.json({
     RESEND_API_KEY: process.env.RESEND_API_KEY ? "defini" : "NON DEFINI",
-    CONTACT_EMAIL: process.env.CONTACT_EMAIL ?? "NON DEFINI",
+    CONTACT_EMAIL: process.env.CONTACT_EMAIL ? "defini" : "NON DEFINI",
   });
 }
 
@@ -91,7 +91,7 @@ export async function POST(req: NextRequest) {
 
     const { Resend } = await import("resend");
     const resend = new Resend(process.env.RESEND_API_KEY);
-    const notifyEmail = process.env.CONTACT_EMAIL ?? "awanemohammed@gmail.com";
+    const notifyEmail = process.env.CONTACT_EMAIL ?? "info@nexo-skills.com";
     const courseLabel = course ? (COURSE_LABELS[course] ?? course) : null;
 
     const notification = {

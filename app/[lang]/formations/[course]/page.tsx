@@ -129,10 +129,6 @@ export default async function FormationPage({
       "courseMode": "online",
       "startDate": f.date,
       "courseWorkload": f.duration,
-      "instructor": {
-        "@type": "Person",
-        "name": "Mohammed Awane",
-      },
     },
   };
 

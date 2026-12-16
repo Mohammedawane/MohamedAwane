@@ -13,9 +13,9 @@ export async function generateMetadata() {
   return {
     title: "Formation ISO 45001:2018 en ligne avec certificat | Nexo Skills",
     description:
-      "Maîtrisez les exigences de l'ISO 45001:2018 et la prévention des risques au travail. 3 jours en ligne les 9, 16 et 23 janvier 2027, certificat délivré par Eco Responsables. Première séance gratuite.",
+      "Maîtrisez les exigences de l'ISO 45001:2018 et la prévention des risques au travail. 3 jours en ligne les 9, 16 et 23 janvier 2027, certificat délivré par Eco Responsables. Première journée gratuite.",
     openGraph: {
-      title: "Formation ISO 45001:2018 : 1ʳᵉ séance gratuite",
+      title: "Formation ISO 45001:2018 : 1ʳᵉ journée gratuite",
       description:
         "Santé et sécurité au travail · 3 jours 100 % en ligne · Certificat après réussite de l'évaluation · 1450 DH.",
     },
@@ -48,7 +48,7 @@ const AVANT_APRES = [
 
 const ETAPES = [
   { d: "Aujourd'hui", t: "Réservez votre place", x: "Remplissez le formulaire. C'est gratuit et sans engagement." },
-  { d: "9 janvier, 10h00", t: "Essayez gratuitement", x: "Suivez la première séance sur Google Meet, puis décidez." },
+  { d: "9 janvier, 10h00", t: "Essayez gratuitement", x: "Suivez toute la première journée sur Google Meet, puis décidez." },
   { d: "9, 16 et 23 janvier", t: "Formez-vous", x: "Trois samedis en ligne, depuis chez vous ou votre bureau." },
   { d: "23 janvier", t: "Passez l'évaluation", x: "En cas de réussite, Eco Responsables délivre votre certificat." },
 ];
@@ -138,8 +138,8 @@ const PUBLIC = [
 
 const FAQ = [
   {
-    q: "Comment fonctionne la première séance gratuite ?",
-    a: "Vous assistez gratuitement à la matinée du samedi 9 janvier 2027, de 10h00 à 12h30 (heure du Maroc). Si la formation vous convient, vous confirmez votre inscription et réglez les frais pour suivre la suite.",
+    q: "Comment fonctionne la première journée gratuite ?",
+    a: "Vous assistez gratuitement à toute la journée du samedi 9 janvier 2027, de 10h00 à 16h30 (heure du Maroc), avec une pause de 12h30 à 14h00. Si la formation vous convient, vous confirmez votre inscription et réglez les frais pour suivre la suite.",
   },
   {
     q: "Comment se fait le paiement ?",
@@ -179,7 +179,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
             <span className="text-sm font-bold text-[#1A4A7A]">Nexo <span className="text-teal-600">Skills</span></span>
           </a>
           <a href="#inscription" className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-amber-600">
-            1ʳᵉ séance gratuite
+            1ʳᵉ journée gratuite
           </a>
         </div>
       </header>
@@ -191,7 +191,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
         <div className="relative mx-auto max-w-6xl px-5 py-14 md:py-20">
           <div className="mb-5 flex flex-wrap gap-2">
             <span className="rounded-full bg-amber-500 px-4 py-1.5 text-xs font-bold uppercase tracking-wide">
-              Première séance offerte
+              Première journée offerte
             </span>
             <span className="rounded-full bg-white/15 px-4 py-1.5 text-xs font-medium backdrop-blur">100 % en ligne</span>
             <span className="rounded-full bg-white/15 px-4 py-1.5 text-xs font-medium backdrop-blur">Janvier 2027</span>
@@ -207,7 +207,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85">
             En 3 jours, apprenez à identifier les dangers, à évaluer les risques et à faire progresser la prévention
             dans votre organisation, avec un expert qui a formé des cadres de grandes entreprises au Maroc et à
-            l&apos;international. <strong className="text-white">Assistez gratuitement à la première séance</strong>,
+            l&apos;international. <strong className="text-white">Assistez gratuitement à toute la première journée</strong>,
             puis décidez.
           </p>
           <p className="mt-4 text-sm font-semibold text-white">
@@ -215,7 +215,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#inscription" className="rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold shadow-lg transition hover:bg-amber-600">
-              Réserver ma séance gratuite
+              Réserver ma journée gratuite
             </a>
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="rounded-lg border border-white/30 bg-white/10 px-6 py-3.5 text-sm font-semibold backdrop-blur transition hover:bg-white/20">
               Poser une question sur WhatsApp
@@ -262,10 +262,10 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
           <div className="min-w-0">
             {/* Free session callout */}
             <div className="mb-12 rounded-2xl border border-amber-200 bg-amber-50 p-6 md:p-8">
-              <h2 className="mb-2 text-xl font-bold text-gray-900">🎁 La première séance est gratuite</h2>
+              <h2 className="mb-2 text-xl font-bold text-gray-900">🎁 La première journée est gratuite</h2>
               <p className="text-sm leading-relaxed text-gray-700">
-                Jugez par vous-même. Assistez <strong>gratuitement</strong> à la matinée du{" "}
-                <strong>samedi 9 janvier 2027, de 10h00 à 12h30 (heure du Maroc)</strong>. Si la formation vous convient,
+                Jugez par vous-même. Assistez <strong>gratuitement</strong> à toute la journée du{" "}
+                <strong>samedi 9 janvier 2027, de 10h00 à 16h30 (heure du Maroc)</strong>. Si la formation vous convient,
                 vous confirmez votre inscription pour la suite.
               </p>
             </div>
@@ -290,7 +290,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
                 ))}
               </ul>
               <p className="mt-5 text-sm text-gray-700">
-                Le meilleur moyen de le juger ? <a href="#inscription" className="font-bold text-teal-700 underline hover:text-teal-800">Assistez gratuitement à sa première séance</a>.
+                Le meilleur moyen de le juger ? <a href="#inscription" className="font-bold text-teal-700 underline hover:text-teal-800">Assistez gratuitement à sa première journée</a>.
               </p>
             </div>
 
@@ -332,7 +332,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
                 En cas de réussite, vous obtenez un certificat à valoriser sur votre CV et votre profil LinkedIn.
               </p>
               <a href="#inscription" className="mt-6 inline-block rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold shadow-lg transition hover:bg-amber-600">
-                Je réserve ma séance gratuite
+                Je réserve ma journée gratuite
               </a>
             </div>
 
@@ -464,10 +464,10 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
                 ))}
               </div>
               <div className="mt-8 rounded-2xl bg-gradient-to-br from-[#0f2f52] to-teal-700 p-6 text-center text-white md:p-8">
-                <p className="text-xl font-extrabold md:text-2xl">Votre première séance vous attend</p>
-                <p className="mt-2 text-sm text-white/85">Samedi 9 janvier 2027, 10h00 (heure du Maroc). Gratuit et sans engagement.</p>
+                <p className="text-xl font-extrabold md:text-2xl">Votre première journée vous attend</p>
+                <p className="mt-2 text-sm text-white/85">Samedi 9 janvier 2027, de 10h00 à 16h30 (heure du Maroc). Gratuit et sans engagement.</p>
                 <a href="#inscription" className="mt-5 inline-block rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold shadow-lg transition hover:bg-amber-600">
-                  Réserver ma séance gratuite
+                  Réserver ma journée gratuite
                 </a>
               </div>
               <div className="mt-6 rounded-xl border border-gray-200 p-5 text-sm text-gray-600">
@@ -483,7 +483,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
             id="inscription"
             className="order-first scroll-mt-20 lg:order-none lg:sticky lg:top-[72px] lg:max-h-[calc(100vh-88px)] lg:self-start lg:overflow-y-auto"
           >
-            <IsoTrainingForm course="iso-45001" name="ISO 45001" />
+            <IsoTrainingForm course="iso-45001" name="ISO 45001" session="journée" />
           </div>
         </div>
       </div>

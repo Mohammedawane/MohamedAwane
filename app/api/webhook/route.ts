@@ -162,7 +162,7 @@ export async function POST(req: NextRequest) {
     if (process.env.RESEND_API_KEY) {
       const { Resend } = await import("resend");
       const resend = new Resend(process.env.RESEND_API_KEY);
-      const adminEmail = process.env.CONTACT_EMAIL ?? "awanemohammed@gmail.com";
+      const adminEmail = process.env.CONTACT_EMAIL ?? "info@nexo-skills.com";
       const amount = session.amount_total ? `${(session.amount_total / 100).toFixed(2)} ${(session.currency ?? "usd").toUpperCase()}` : "";
 
       // Email de notification admin
