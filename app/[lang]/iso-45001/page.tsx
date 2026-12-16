@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { hasLocale } from "../dictionaries";
 import IsoTrainingForm from "@/app/Component/IsoTrainingForm";
-import PreventionQuiz from "@/app/Component/PreventionQuiz";
 
 const PHONE_DISPLAY = "+212 788 521 630";
 const WHATSAPP_URL =
@@ -269,8 +268,6 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
                 vous confirmez votre inscription pour la suite.
               </p>
             </div>
-
-            <PreventionQuiz />
 
             {/* Formateur */}
             <div className="mb-12 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
