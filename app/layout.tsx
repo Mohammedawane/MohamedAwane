@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { headers } from "next/headers";
 import "./globals.css";
 import FacebookPixel from "@/app/Component/FacebookPixel";
 
@@ -14,46 +13,33 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const TITLE = "Formations QHSE en ligne : ISO 22000 et ISO 45001 | Nexo Skills";
+const DESCRIPTION =
+  "Formations QHSE en direct et en ligne : ISO 22000 (sécurité des aliments) et ISO 45001 (santé et sécurité au travail). Premier cours gratuit, certificat délivré par Eco Responsables après réussite de l'examen.";
+
 export const metadata: Metadata = {
-  title: "Nexo Skills — Connect to your next level.",
-  description:
-    "Nexo Skills propose des cours de langues en ligne avec des tuteurs experts : anglais, français, préparation DELF/DALF et tutorat pour enfants. Cours interactifs en direct, flexibles et accessibles.",
+  title: TITLE,
+  description: DESCRIPTION,
   metadataBase: new URL("https://www.nexo-skills.com"),
-  alternates: {
-    canonical: "https://www.nexo-skills.com/fr",
-    languages: {
-      "fr": "https://www.nexo-skills.com/fr",
-      "en": "https://www.nexo-skills.com/en",
-    },
-  },
   openGraph: {
-    title: "Nexo Skills — Connect to your next level.",
-    description:
-      "Des cours de langues en ligne avec des tuteurs experts : anglais, français, préparation aux examens et tutorat pour enfants. Cours interactifs en direct.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: "https://www.nexo-skills.com",
     siteName: "Nexo Skills",
     locale: "fr_FR",
     type: "website",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nexo Skills — Connect to your next level.",
-    description:
-      "Des cours de langues en ligne avec des tuteurs experts : anglais, français, préparation aux examens et tutorat pour enfants.",
-  },
+  twitter: { card: "summary_large_image" },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headersList = await headers();
-  const lang = headersList.get("x-locale") ?? "en";
-
   return (
     <html
-      lang={lang}
+      lang="fr"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">

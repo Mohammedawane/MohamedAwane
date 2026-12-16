@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import { hasLocale } from "../dictionaries";
+import Brand from "@/app/Component/Brand";
 import IsoTrainingForm from "@/app/Component/IsoTrainingForm";
 
 const PHONE_DISPLAY = "+212 788 521 630";
@@ -13,6 +13,7 @@ export async function generateMetadata() {
     title: "Formation ISO 45001:2018 en ligne avec certificat | Nexo Skills",
     description:
       "Maîtrisez les exigences de l'ISO 45001:2018 et la prévention des risques au travail. 3 jours en ligne les 9, 16 et 23 janvier 2027, certificat délivré par Eco Responsables. Première journée gratuite.",
+    alternates: { canonical: "/fr/iso-45001" },
     openGraph: {
       title: "Formation ISO 45001:2018 : 1ʳᵉ journée gratuite",
       description:
@@ -173,10 +174,7 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
       {/* Sticky header */}
       <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 shadow-sm backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-3">
-          <a href={`/${lang}`} className="group flex items-center gap-2.5">
-            <Image src="/logo-icon.png" alt="Nexo Skills" width={44} height={32} className="h-8 w-auto transition-transform group-hover:scale-110" />
-            <span className="text-sm font-bold text-[#1A4A7A]">Nexo <span className="text-teal-600">Skills</span></span>
-          </a>
+          <Brand lang={lang} />
           <a href="#inscription" className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-amber-600">
             1ʳᵉ journée gratuite
           </a>

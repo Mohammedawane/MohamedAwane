@@ -238,7 +238,7 @@ const CONTENT: Record<Doc, Record<"en" | "fr", { title: string; sections: { head
 
 export function generateStaticParams() {
   const docs: Doc[] = ["privacy", "terms", "refund"];
-  const langs = ["en", "fr"];
+  const langs = ["fr"];
   return langs.flatMap((lang) => docs.map((doc) => ({ lang, doc })));
 }
 

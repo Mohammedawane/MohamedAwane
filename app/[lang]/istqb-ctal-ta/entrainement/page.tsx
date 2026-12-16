@@ -1,9 +1,10 @@
 import { notFound, redirect } from "next/navigation";
 import { cookies } from "next/headers";
-import { hasLocale, getDictionary } from "../../dictionaries";
+import { hasLocale } from "../../dictionaries";
 import Navbar from "@/app/Component/Navbar";
 import CTALTATraining from "@/app/Component/CTALTATraining";
 
+// No longer sold. Kept for customers who bought lifetime access.
 export const metadata = {
   title: "Entraînement ISTQB CTAL-TA | Nexo Skills",
   robots: { index: false, follow: false }, // keep training page private
@@ -45,7 +46,7 @@ export default async function EntrainementPage({
 
   // Accept session_id from URL (first access after payment) or from saved cookie (return visits)
   const effectiveId = session_id || savedSession;
-  if (!effectiveId) redirect(`/${lang}/istqb-ctal-ta`);
+  if (!effectiveId) redirect(`/${lang}`);
 
   const bypassKey = process.env.ISTQB_PREVIEW_KEY;
   const isBypass =
@@ -53,7 +54,7 @@ export default async function EntrainementPage({
     (!!bypassKey && effectiveId === bypassKey);
 
   const paid = isBypass || (await verifyPayment(effectiveId));
-  if (!paid) redirect(`/${lang}/istqb-ctal-ta`);
+  if (!paid) redirect(`/${lang}`);
 
   // On first access after payment: save session_id in a cookie so the user
   // gets back in automatically on all future visits without needing the URL.
@@ -67,11 +68,9 @@ export default async function EntrainementPage({
     });
   }
 
-  const dict = await getDictionary(lang);
-
   return (
     <div className="min-h-screen bg-gray-50">
-      <Navbar t={dict.nav} lang={lang} courses={dict.courses} />
+      <Navbar lang={lang} />
       <div className="pt-16">
         <CTALTATraining />
       </div>

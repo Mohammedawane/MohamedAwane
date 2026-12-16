@@ -17,18 +17,8 @@ function rateLimit(ip: string, max = 5, windowMs = 60_000): boolean {
 }
 
 const COURSE_LABELS: Record<string, string> = {
-  "qa":                    "QA & Tests IA",
-  "a11y":                  "Accessibilité web",
-  "web":                   "Créer son site web avec l'IA",
-  "iso":                   "ISO 9001 Management Qualité",
-  "audit":                 "Auditeur qualité ISO 9001",
-  "tutorat-francais":      "Tutorat Français",
-  "tutorat-anglais":       "Tutorat Anglais",
-  "tutorat-math":          "Tutorat Mathématiques",
-  "anglais-vacances-ete":  "Pack Vacances — Anglais pour enfants",
-  "iso-22000":             "Lead Implementer ISO 22000:2018",
-  "iso-45001":             "ISO 45001:2018 Santé et sécurité au travail",
-  "multiple":              "Plusieurs formations",
+  "iso-22000": "Lead Implementer ISO 22000:2018",
+  "iso-45001": "ISO 45001:2018 Santé et sécurité au travail",
 };
 
 async function appendToSheet(data: {

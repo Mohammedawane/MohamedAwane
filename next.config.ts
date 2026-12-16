@@ -24,7 +24,27 @@ const securityHeaders = [
   },
 ];
 
+// Courses that are no longer offered. Old links and ads land on the home page.
+// The ISTQB training areas (/istqb*/entrainement) stay open for paying customers.
+const REMOVED_PAGES = [
+  "formations/:path*",
+  "formations-pro",
+  "tutorat",
+  "pack-anglais-ete",
+  "success",
+  "istqb",
+  "istqb-ctal-ta",
+  "istqb-ctal-tae",
+];
+
 const nextConfig: NextConfig = {
+  async redirects() {
+    return REMOVED_PAGES.map((page) => ({
+      source: `/:lang(fr|en)/${page}`,
+      destination: "/fr",
+      permanent: false,
+    }));
+  },
   async headers() {
     return [
       {

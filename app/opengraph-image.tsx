@@ -80,7 +80,7 @@ export default function OGImage() {
 
         {/* Pills */}
         <div style={{ display: "flex", gap: "16px" }}>
-          {["Anglais", "Français", "Prépa DELF/DALF", "Tutorat en ligne"].map((label) => (
+          {["ISO 22000", "ISO 45001", "100 % en ligne", "Premier cours gratuit"].map((label) => (
             <div
               key={label}
               style={{

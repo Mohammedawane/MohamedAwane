@@ -1,166 +1,74 @@
 import { notFound } from "next/navigation";
-import { hasLocale, getDictionary } from "../dictionaries";
+import type { Metadata } from "next";
+import { hasLocale } from "../dictionaries";
 import Navbar from "@/app/Component/Navbar";
 import Footer from "@/app/Component/Footer";
-import EnterpriseSection from "@/app/Component/EnterpriseSection";
-import type { Metadata } from "next";
+import EnterpriseForm from "@/app/Component/EnterpriseForm";
+import { FORMATIONS } from "@/app/data/formations";
 
-const BASE = "https://www.nexo-skills.com";
+const TITLE = "Formations QHSE en entreprise : ISO 22000 et ISO 45001 | Nexo Skills";
+const DESCRIPTION =
+  "Formez vos équipes à la sécurité des aliments (ISO 22000) et à la santé et sécurité au travail (ISO 45001). Formations en ligne, réponse sous 24 heures.";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
-  const { lang } = await params;
-  const isFr = lang !== "en";
+export const metadata: Metadata = {
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: "/fr/entreprise" },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "/fr/entreprise",
+    siteName: "Nexo Skills",
+    locale: "fr_FR",
+    type: "website",
+  },
+};
 
-  return {
-    title: isFr
-      ? "Solutions Entreprise — Formation Linguistique Sur Mesure | Nexo Skills"
-      : "Enterprise Solutions — Custom Corporate Language Training | Nexo Skills",
-    description: isFr
-      ? "Nexo Skills accompagne les entreprises dans la montée en compétences linguistiques de leurs collaborateurs : diagnostic, cours sur mesure en anglais des affaires, français professionnel et préparation aux certifications. Consultation gratuite sous 24h."
-      : "Nexo Skills helps companies upskill their workforce's language skills: assessment, custom business English and professional French classes, and exam certification prep. Free consultation within 24h.",
-    keywords: isFr
-      ? ["formation langue entreprise", "anglais des affaires", "français professionnel", "cours de langue sur mesure", "formation linguistique intra-entreprise", "préparation TOEFL IELTS DELF entreprise"]
-      : ["corporate language training", "business English", "professional French", "custom language classes", "in-house language training", "corporate TOEFL IELTS DELF prep"],
-    alternates: {
-      canonical: `${BASE}/${lang}/entreprise`,
-      languages: {
-        fr: `${BASE}/fr/entreprise`,
-        en: `${BASE}/en/entreprise`,
-      },
-    },
-    openGraph: {
-      title: isFr
-        ? "Solutions Entreprise — Nexo Skills"
-        : "Enterprise Solutions — Nexo Skills",
-      description: isFr
-        ? "Formez vos équipes en langues avec des cours sur mesure : anglais des affaires, français professionnel, préparation aux certifications. Consultation gratuite."
-        : "Train your teams in languages with custom classes: business English, professional French, exam certification prep. Free consultation.",
-      url: `${BASE}/${lang}/entreprise`,
-      siteName: "Nexo Skills",
-      locale: isFr ? "fr_FR" : "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: isFr
-        ? "Solutions Entreprise — Nexo Skills"
-        : "Enterprise Solutions — Nexo Skills",
-      description: isFr
-        ? "Formez vos équipes en langues avec des cours sur mesure. Anglais des affaires, français professionnel."
-        : "Train your teams in languages with custom classes. Business English, professional French.",
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        "max-video-preview": -1,
-        "max-image-preview": "large",
-        "max-snippet": -1,
-      },
-    },
-  };
-}
-
-export default async function EntreprisePage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function EntreprisePage({ params }: PageProps<"/[lang]/entreprise">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
-  const dict = await getDictionary(lang);
-  const isFr = lang !== "en";
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: isFr ? "Solutions Entreprise — Nexo Skills" : "Enterprise Solutions — Nexo Skills",
-    description: isFr
-      ? "Diagnostic linguistique et cours sur mesure : anglais des affaires, français professionnel, préparation aux certifications."
-      : "Language assessment and custom classes: business English, professional French, exam certification prep.",
-    provider: {
-      "@type": "Organization",
-      name: "Nexo Skills",
-      url: BASE,
-    },
-    serviceType: isFr ? "Formation linguistique entreprise" : "Corporate Language Training",
-    areaServed: { "@type": "Country", name: "France" },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: isFr ? "Catalogue Solutions Entreprise" : "Enterprise Solutions Catalog",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: isFr ? "Diagnostic Linguistique" : "Language Needs Assessment",
-            description: isFr
-              ? "Test de niveau, objectifs alignés sur vos enjeux métier, suivi de progression"
-              : "Level testing, goals aligned with business needs, progress tracking",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: isFr ? "Cours Sur Mesure" : "Custom Programs",
-            description: isFr
-              ? "Co-construction avec vos RH, cours individuels ou en petit groupe, en ligne"
-              : "Co-design with HR, individual or small-group live online classes",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: isFr ? "Anglais des Affaires" : "Business English",
-            description: isFr
-              ? "Réunions, emails, présentations et négociations en anglais"
-              : "Meetings, emails, presentations and negotiations in English",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: isFr ? "Français Professionnel" : "Professional French",
-            description: isFr
-              ? "Communication écrite et orale en français pour équipes non-francophones"
-              : "Written and spoken French communication for non-native employees",
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: isFr ? "Préparation aux Certifications" : "Exam & Certification Prep",
-            description: isFr
-              ? "TOEFL, IELTS, DELF/DALF pour la mobilité internationale"
-              : "TOEFL, IELTS, DELF/DALF for international mobility",
-          },
-        },
-      ],
-    },
-  };
 
   return (
-    <main className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <h1 className="sr-only">
-        {isFr ? "Solutions Entreprise — Nexo Skills" : "Enterprise Solutions — Nexo Skills"}
-      </h1>
-      <Navbar t={dict.nav} lang={lang} courses={dict.courses} />
-      <EnterpriseSection lang={lang} />
-      <Footer t={dict.footer} lang={lang} />
+    <main className="min-h-screen bg-white">
+      <Navbar lang={lang} />
+
+      <section className="bg-gradient-to-br from-[#0f2f52] via-[#1A4A7A] to-teal-700 text-white">
+        <div className="mx-auto max-w-6xl px-5 pb-14 pt-32 md:pb-20 md:pt-40">
+          <h1 className="max-w-3xl text-3xl font-extrabold leading-tight md:text-5xl">Formez vos équipes au QHSE</h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
+            Dites-nous combien de personnes vous souhaitez former et quels sont vos besoins. Nous vous recontactons
+            sous 24 heures pour construire votre programme.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-14 md:py-20">
+        <div className="mx-auto grid max-w-6xl px-5 gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h2 className="text-2xl font-bold text-gray-900">Formations disponibles</h2>
+            <ul className="mt-5 divide-y divide-gray-200 border-y border-gray-200">
+              {FORMATIONS.map((f) => (
+                <li key={f.slug} className="py-6">
+                  <h3 className="font-bold text-[#1A4A7A]">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-700">{f.description}</p>
+                  <a
+                    href={`/${lang}/${f.slug}`}
+                    className="mt-2 inline-block py-1 text-sm font-semibold text-teal-700 underline underline-offset-4 hover:text-teal-800"
+                  >
+                    Voir le programme {f.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="mb-5 text-2xl font-bold text-gray-900">Votre demande</h2>
+            <EnterpriseForm />
+          </div>
+        </div>
+      </section>
+
+      <Footer lang={lang} />
     </main>
   );
 }
