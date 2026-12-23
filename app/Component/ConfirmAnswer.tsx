@@ -11,7 +11,8 @@ type Props = {
   answer: "oui" | "non";
   title: string;
   firstDay: string;
-  calendar: { days: string; exam: string | null; examShort: string | null; ics: string; count: number };
+  /** Google Agenda link holding every training date. */
+  calendar: string;
 };
 
 type State = "idle" | "sending" | "done" | "error";
@@ -148,20 +149,14 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
         Rendez-vous le <strong>{firstDay}</strong> pour la première séance de la formation {title}. Le lien Google Meet
         vous sera envoyé par email et sur WhatsApp.
       </p>
-      <h2 className="mt-8 font-bold text-gray-900">Ajoutez les dates à votre agenda</h2>
-      <div className="mt-4 space-y-3">
-        <a href={calendar.days} target="_blank" rel="noopener noreferrer" className="block rounded-lg bg-amber-500 px-5 py-3.5 text-center font-bold text-white hover:bg-amber-600">
-          Ajouter les {calendar.count} journées à Google Agenda
-        </a>
-        {calendar.exam && (
-          <a href={calendar.exam} target="_blank" rel="noopener noreferrer" className="block rounded-lg border-2 border-[#1A4A7A] px-5 py-3 text-center font-semibold text-[#1A4A7A] hover:bg-gray-50">
-            Ajouter l&apos;examen du {calendar.examShort}
-          </a>
-        )}
-        <a href={calendar.ics} className="block py-2 text-center text-sm font-semibold text-teal-700 underline">
-          Autre agenda (Outlook, iPhone)
-        </a>
-      </div>
+      <a
+        href={calendar}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-8 block rounded-lg bg-amber-500 px-5 py-4 text-center font-bold text-white hover:bg-amber-600"
+      >
+        📅 Ajouter les dates de la formation à mon agenda
+      </a>
     </div>
   );
 }

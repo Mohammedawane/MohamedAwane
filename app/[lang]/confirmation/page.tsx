@@ -43,7 +43,7 @@ export default async function ConfirmationPage({
               answer={r === "non" ? "non" : "oui"}
               title={SESSIONS[c].title}
               firstDay={SESSIONS[c].firstDay}
-              calendar={{ days: l.days, exam: l.exam, examShort: l.examShort, ics: l.ics, count: SESSIONS[c].days.length }}
+              calendar={l.calendar}
             />
           ) : (
             <>

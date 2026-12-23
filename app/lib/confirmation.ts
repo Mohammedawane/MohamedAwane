@@ -121,21 +121,27 @@ export function links(course: string, email: string) {
   };
 }
 
+/** Every date in one weekly event: the training days, then the exam day when
+ * it falls one week after the last training day (ISO 22000: 3, 10, 17, 24). */
+function calendarEvent(course: string) {
+  const s = SESSIONS[course];
+  const count = s.days.length + (s.exam ? 1 : 0);
+  const exam = s.exam ? ` Examen le ${s.exam.short}, heure à confirmer.` : "";
+  return {
+    title: `Formation ${s.title} (Nexo Skills)`,
+    count,
+    details: `Formation en ligne sur Google Meet. Le lien vous sera envoyé le ${s.meetLinkDate}. Horaires : ${s.hours}.${exam}`,
+  };
+}
+
 export function calendarLinks(course: string) {
   const s = SESSIONS[course];
   const first = s.days[0];
+  const e = calendarEvent(course);
   return {
-    days: googleCalendar(
-      `Formation ${s.title} (Nexo Skills)`,
-      `${first.start}/${first.end}`,
-      `Formation en ligne sur Google Meet. Le lien vous sera envoyé le ${s.meetLinkDate}. Horaires : ${s.hours}.`,
-      `RRULE:FREQ=WEEKLY;COUNT=${s.days.length}`,
-    ),
-    exam: s.exam
-      ? googleCalendar(`Examen ${s.title} (Nexo Skills)`, `${s.exam.date}/${String(Number(s.exam.date) + 1)}`, "Heure à confirmer.")
-      : null,
-    examShort: s.exam?.short ?? null,
-    ics: `${SITE}/api/confirmation/agenda?c=${course}`,
+    calendar: googleCalendar(e.title, `${first.start}/${first.end}`, e.details, `RRULE:FREQ=WEEKLY;COUNT=${e.count}`),
+    /** Short link for emails: opens Google Agenda with every date. */
+    agenda: `${SITE}/api/confirmation/agenda?c=${course}`,
   };
 }
 
@@ -154,7 +160,6 @@ export function confirmationEmail(course: string, name: string, email: string) {
   const firstDate = dayOf(s.days[0].label);
   const others = s.days.slice(1).map((d) => dayOf(d.label).replace(/ janvier$/, ""));
   const remind = `Si le lien n'ajoute que le ${firstDate}, notez aussi le ${others.join(" et le ")}.`;
-  const examLine = l.exam ? `Ajouter l'examen du ${l.examShort} : ${l.exam}\n` : "";
 
   const text = `${hello}
 
@@ -165,8 +170,7 @@ Touchez ce lien : OUI, je serai présent(e)
 ${l.yes}
 
 2. Bloquez les dates dans votre agenda
-Ajouter les ${s.days.length} journées à Google Agenda : ${l.days}
-${examLine}Autre agenda (Outlook, iPhone) : ${l.ics}
+Ajouter toutes les dates à votre agenda : ${l.agenda}
 
 ${dayList.map((d) => `• ${d}`).join("\n")}
 
@@ -195,9 +199,7 @@ ${l.no}`;
       <p><strong>1. Confirmez votre présence</strong><br>
       Touchez ce lien : <strong>${a(l.yes, "OUI, je serai présent(e)")}</strong></p>
       <p><strong>2. Bloquez les dates dans votre agenda</strong><br>
-      ${a(l.days, `Ajouter les ${s.days.length} journées à Google Agenda`)}<br>
-      ${l.exam ? `${a(l.exam, `Ajouter l'examen du ${escapeHtml(l.examShort ?? "")}`)}<br>` : ""}
-      ${a(l.ics, "Autre agenda (Outlook, iPhone)")}</p>
+      ${a(l.agenda, "Ajouter toutes les dates à votre agenda")}</p>
       ${list(dayList)}
       <p>Horaires de chaque journée : ${escapeHtml(s.hours)}. ${escapeHtml(remind)}</p>
       <p style="margin-bottom:4px;">La séance commence chez vous à :</p>
@@ -216,18 +218,7 @@ export function icsFile(course: string): string {
   const s = SESSIONS[course];
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
   const first = s.days[0];
-  const exam = s.exam
-    ? [
-        "BEGIN:VEVENT",
-        `UID:${course}-examen@nexo-skills.com`,
-        `DTSTAMP:${stamp}`,
-        `DTSTART;VALUE=DATE:${s.exam.date}`,
-        `DTEND;VALUE=DATE:${String(Number(s.exam.date) + 1)}`,
-        `SUMMARY:Examen ${s.title} (Nexo Skills)`,
-        "DESCRIPTION:Heure à confirmer.",
-        "END:VEVENT",
-      ]
-    : [];
+  const e = calendarEvent(course);
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -238,11 +229,10 @@ export function icsFile(course: string): string {
     `DTSTAMP:${stamp}`,
     `DTSTART:${first.start}`,
     `DTEND:${first.end}`,
-    `RRULE:FREQ=WEEKLY;COUNT=${s.days.length}`,
-    `SUMMARY:Formation ${s.title} (Nexo Skills)`,
-    `DESCRIPTION:En ligne sur Google Meet. Lien envoyé le ${s.meetLinkDate}. Pause de 12h30 à 14h00 (heure du Maroc).`,
+    `RRULE:FREQ=WEEKLY;COUNT=${e.count}`,
+    `SUMMARY:${e.title}`,
+    `DESCRIPTION:${e.details}`,
     "END:VEVENT",
-    ...exam,
     "END:VCALENDAR",
   ];
   return lines.join("\r\n") + "\r\n";
