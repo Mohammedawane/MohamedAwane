@@ -79,14 +79,29 @@ function googleCalendar(text: string, dates: string, details: string, recur?: st
   return `https://calendar.google.com/calendar/render?${p}`;
 }
 
+/** Same links for everyone: the page asks for the participant's email. */
+export function sharedLinks(course: string) {
+  return {
+    yes: `${SITE}/fr/confirmation?c=${course}&r=oui`,
+    no: `${SITE}/fr/confirmation?c=${course}&r=non`,
+    ...calendarLinks(course),
+  };
+}
+
 export function links(course: string, email: string) {
-  const s = SESSIONS[course];
   const q = new URLSearchParams({ c: course, e: email.trim().toLowerCase(), s: sign(course, email) });
-  const first = s.days[0];
-  const nextDay = String(Number(s.exam.date) + 1);
   return {
     yes: `${SITE}/fr/confirmation?${q}&r=oui`,
     no: `${SITE}/fr/confirmation?${q}&r=non`,
+    ...calendarLinks(course),
+  };
+}
+
+export function calendarLinks(course: string) {
+  const s = SESSIONS[course];
+  const first = s.days[0];
+  const nextDay = String(Number(s.exam.date) + 1);
+  return {
     days: googleCalendar(
       `Formation ${s.title} (Nexo Skills)`,
       `${first.start}/${first.end}`,

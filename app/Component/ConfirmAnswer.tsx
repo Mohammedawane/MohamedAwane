@@ -6,6 +6,8 @@ type Props = {
   course: string;
   email: string;
   signature: string;
+  /** Shared link: the participant types the email used to register. */
+  askEmail: boolean;
   answer: "oui" | "non";
   title: string;
   firstDay: string;
@@ -16,8 +18,9 @@ type State = "idle" | "sending" | "done" | "error";
 
 const WHATSAPP = "https://wa.me/212788521630";
 
-export default function ConfirmAnswer({ course, email, signature, answer, title, firstDay, calendar }: Props) {
+export default function ConfirmAnswer({ course, email, signature, askEmail, answer, title, firstDay, calendar }: Props) {
   const [state, setState] = useState<State>("idle");
+  const [typed, setTyped] = useState("");
   const started = useRef(false);
 
   async function send(r: "oui" | "non") {
@@ -26,7 +29,7 @@ export default function ConfirmAnswer({ course, email, signature, answer, title,
       const res = await fetch("/api/confirmation/answer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ c: course, e: email, s: signature, r }),
+        body: JSON.stringify({ c: course, e: askEmail ? typed : email, s: signature, r }),
       });
       setState(res.ok ? "done" : "error");
     } catch {
@@ -38,7 +41,7 @@ export default function ConfirmAnswer({ course, email, signature, answer, title,
   // scanners of mail services, which do not run scripts, cannot confirm for the
   // participant. "No" always waits for a click.
   useEffect(() => {
-    if (answer !== "oui" || started.current) return;
+    if (answer !== "oui" || askEmail || started.current) return;
     started.current = true;
     void send("oui");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -60,6 +63,45 @@ export default function ConfirmAnswer({ course, email, signature, answer, title,
           Réessayer
         </button>
       </div>
+    );
+  }
+
+  if (askEmail && state !== "done") {
+    const yes = answer === "oui";
+    return (
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          void send(answer);
+        }}
+      >
+        <h1 className="text-2xl font-bold text-gray-900">
+          {yes ? "Confirmez votre présence" : "Vous ne souhaitez plus suivre la formation ?"}
+        </h1>
+        <p className="mt-3 text-gray-700">
+          {yes
+            ? `Indiquez l'adresse email utilisée lors de votre inscription à la formation ${title}.`
+            : `Indiquez l'adresse email utilisée lors de votre inscription : nous ne vous écrirons plus au sujet de la formation ${title}.`}
+        </p>
+        <label htmlFor="email-inscription" className="mt-6 block text-sm font-medium text-gray-700">Votre adresse email</label>
+        <input
+          id="email-inscription"
+          type="email"
+          required
+          autoComplete="email"
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          placeholder="vous@exemple.com"
+          className="mt-1.5 w-full rounded-xl border border-gray-200 p-4 text-gray-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+        />
+        <button
+          type="submit"
+          disabled={state === "sending"}
+          className={`mt-5 w-full rounded-lg px-6 py-4 font-bold text-white disabled:opacity-60 ${yes ? "bg-amber-500 hover:bg-amber-600" : "bg-[#1A4A7A] hover:bg-[#0f2f52]"}`}
+        >
+          {state === "sending" ? "Envoi…" : yes ? "OUI, je serai présent(e)" : "Je ne suis plus intéressé(e)"}
+        </button>
+      </form>
     );
   }
 

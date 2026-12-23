@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { hasLocale } from "../dictionaries";
 import Brand from "@/app/Component/Brand";
 import ConfirmAnswer from "@/app/Component/ConfirmAnswer";
-import { links, SESSIONS, validSignature } from "@/app/lib/confirmation";
+import { calendarLinks, SESSIONS, validSignature } from "@/app/lib/confirmation";
 
 export const metadata: Metadata = {
   title: "Confirmation de présence | Nexo Skills",
@@ -20,8 +20,10 @@ export default async function ConfirmationPage({
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const { c = "", e = "", s = "", r } = await searchParams;
-  const valid = Object.hasOwn(SESSIONS, c) && validSignature(c, e, s);
-  const l = valid ? links(c, e) : null;
+  const known = Object.hasOwn(SESSIONS, c);
+  // Personal link (signed) or shared link (no email: the page asks for it).
+  const valid = known && (e ? validSignature(c, e, s) : true);
+  const l = valid ? calendarLinks(c) : null;
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -37,6 +39,7 @@ export default async function ConfirmationPage({
               course={c}
               email={e}
               signature={s}
+              askEmail={!e}
               answer={r === "non" ? "non" : "oui"}
               title={SESSIONS[c].title}
               firstDay={SESSIONS[c].firstDay}
