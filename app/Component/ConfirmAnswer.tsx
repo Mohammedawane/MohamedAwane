@@ -11,7 +11,7 @@ type Props = {
   answer: "oui" | "non";
   title: string;
   firstDay: string;
-  calendar: { days: string; exam: string; ics: string };
+  calendar: { days: string; exam: string | null; examShort: string | null; ics: string; count: number };
 };
 
 type State = "idle" | "sending" | "done" | "error";
@@ -151,11 +151,13 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
       <h2 className="mt-8 font-bold text-gray-900">Ajoutez les dates à votre agenda</h2>
       <div className="mt-4 space-y-3">
         <a href={calendar.days} target="_blank" rel="noopener noreferrer" className="block rounded-lg bg-amber-500 px-5 py-3.5 text-center font-bold text-white hover:bg-amber-600">
-          Ajouter les 3 journées à Google Agenda
+          Ajouter les {calendar.count} journées à Google Agenda
         </a>
-        <a href={calendar.exam} target="_blank" rel="noopener noreferrer" className="block rounded-lg border-2 border-[#1A4A7A] px-5 py-3 text-center font-semibold text-[#1A4A7A] hover:bg-gray-50">
-          Ajouter l&apos;examen du 24 janvier
-        </a>
+        {calendar.exam && (
+          <a href={calendar.exam} target="_blank" rel="noopener noreferrer" className="block rounded-lg border-2 border-[#1A4A7A] px-5 py-3 text-center font-semibold text-[#1A4A7A] hover:bg-gray-50">
+            Ajouter l&apos;examen du {calendar.examShort}
+          </a>
+        )}
         <a href={calendar.ics} className="block py-2 text-center text-sm font-semibold text-teal-700 underline">
           Autre agenda (Outlook, iPhone)
         </a>

@@ -44,7 +44,8 @@ type Session = {
   firstDay: string;
   /** Training days, in UTC (Morocco is UTC+1 in January). */
   days: { label: string; start: string; end: string }[];
-  exam: { label: string; date: string };
+  /** Separate exam day; omitted when the exam takes place on the last training day. */
+  exam?: { label: string; date: string; short: string };
   hours: string;
   localTimes: string[];
   meetLinkDate: string;
@@ -61,7 +62,7 @@ export const SESSIONS: Record<string, Session> = {
       { label: "Dimanche 10 janvier : jour 2", start: "20270110T090000Z", end: "20270110T153000Z" },
       { label: "Dimanche 17 janvier : jour 3", start: "20270117T090000Z", end: "20270117T153000Z" },
     ],
-    exam: { label: "Dimanche 24 janvier : examen (heure à confirmer)", date: "20270124" },
+    exam: { label: "Dimanche 24 janvier : examen (heure à confirmer)", date: "20270124", short: "24 janvier" },
     hours: "10h00 – 12h30, puis 14h00 – 16h30 (heure du Maroc)",
     localTimes: [
       "9h00 : Sénégal, Mali, Guinée, Burkina Faso, Côte d'Ivoire, Togo, Mauritanie",
@@ -71,7 +72,30 @@ export const SESSIONS: Record<string, Session> = {
     meetLinkDate: "2 janvier",
     price: "1 450 DH",
   },
+  "iso-45001": {
+    title: "ISO 45001:2018",
+    subject: "ISO 45001 : votre place est réservée, bloquez le 9 janvier",
+    firstDay: "samedi 9 janvier 2027",
+    days: [
+      { label: "Samedi 9 janvier : jour 1", start: "20270109T090000Z", end: "20270109T153000Z" },
+      { label: "Samedi 16 janvier : jour 2", start: "20270116T090000Z", end: "20270116T153000Z" },
+      { label: "Samedi 23 janvier : jour 3 et évaluation", start: "20270123T090000Z", end: "20270123T153000Z" },
+    ],
+    hours: "10h00 – 12h30, puis 14h00 – 16h30 (heure du Maroc)",
+    localTimes: [
+      "9h00 : Sénégal, Mali, Guinée, Burkina Faso, Côte d'Ivoire, Togo, Mauritanie",
+      "10h00 : Maroc, Bénin, Niger, Cameroun, Gabon, Congo, Tchad, RD Congo (Kinshasa et ouest)",
+      "11h00 : RD Congo (Lubumbashi, Goma, Kasaï et est)",
+    ],
+    meetLinkDate: "8 janvier",
+    price: "1 450 DH",
+  },
 };
+
+/** "le 3 janvier" style helpers built from the day labels. */
+function dayOf(label: string): string {
+  return label.split(" : ")[0].replace(/^\S+ /, "");
+}
 
 function googleCalendar(text: string, dates: string, details: string, recur?: string): string {
   const p = new URLSearchParams({ action: "TEMPLATE", text, dates, details });
@@ -100,7 +124,6 @@ export function links(course: string, email: string) {
 export function calendarLinks(course: string) {
   const s = SESSIONS[course];
   const first = s.days[0];
-  const nextDay = String(Number(s.exam.date) + 1);
   return {
     days: googleCalendar(
       `Formation ${s.title} (Nexo Skills)`,
@@ -108,7 +131,10 @@ export function calendarLinks(course: string) {
       `Formation en ligne sur Google Meet. Le lien vous sera envoyé le ${s.meetLinkDate}. Horaires : ${s.hours}.`,
       `RRULE:FREQ=WEEKLY;COUNT=${s.days.length}`,
     ),
-    exam: googleCalendar(`Examen ${s.title} (Nexo Skills)`, `${s.exam.date}/${nextDay}`, "Heure à confirmer."),
+    exam: s.exam
+      ? googleCalendar(`Examen ${s.title} (Nexo Skills)`, `${s.exam.date}/${String(Number(s.exam.date) + 1)}`, "Heure à confirmer.")
+      : null,
+    examShort: s.exam?.short ?? null,
     ics: `${SITE}/api/confirmation/agenda?c=${course}`,
   };
 }
@@ -124,7 +150,11 @@ export function confirmationEmail(course: string, name: string, email: string) {
   const hello = name.trim() ? `Bonjour ${name.trim()},` : "Bonjour,";
   const intro = `Merci pour votre inscription à la formation ${s.title}. Votre place est réservée pour la première séance gratuite, le ${s.firstDay} à partir de 10h00, heure du Maroc, en ligne sur Google Meet.`;
   const free = `Vous ne payez rien avant cette première séance. Vous découvrez le formateur et sa méthode, puis vous décidez de continuer ou non. La formation complète coûte ${s.price}.`;
-  const dayList = [...s.days.map((d) => d.label), s.exam.label];
+  const dayList = [...s.days.map((d) => d.label), ...(s.exam ? [s.exam.label] : [])];
+  const firstDate = dayOf(s.days[0].label);
+  const others = s.days.slice(1).map((d) => dayOf(d.label).replace(/ janvier$/, ""));
+  const remind = `Si le lien n'ajoute que le ${firstDate}, notez aussi le ${others.join(" et le ")}.`;
+  const examLine = l.exam ? `Ajouter l'examen du ${l.examShort} : ${l.exam}\n` : "";
 
   const text = `${hello}
 
@@ -135,13 +165,12 @@ Touchez ce lien : OUI, je serai présent(e)
 ${l.yes}
 
 2. Bloquez les dates dans votre agenda
-Ajouter les 3 journées à Google Agenda : ${l.days}
-Ajouter l'examen du 24 janvier : ${l.exam}
-Autre agenda (Outlook, iPhone) : ${l.ics}
+Ajouter les ${s.days.length} journées à Google Agenda : ${l.days}
+${examLine}Autre agenda (Outlook, iPhone) : ${l.ics}
 
 ${dayList.map((d) => `• ${d}`).join("\n")}
 
-Horaires de chaque journée : ${s.hours}. Si le lien n'ajoute que le 3 janvier, notez aussi le 10 et le 17.
+Horaires de chaque journée : ${s.hours}. ${remind}
 
 La séance commence chez vous à :
 ${s.localTimes.map((t) => `• ${t}`).join("\n")}
@@ -166,11 +195,11 @@ ${l.no}`;
       <p><strong>1. Confirmez votre présence</strong><br>
       Touchez ce lien : <strong>${a(l.yes, "OUI, je serai présent(e)")}</strong></p>
       <p><strong>2. Bloquez les dates dans votre agenda</strong><br>
-      ${a(l.days, "Ajouter les 3 journées à Google Agenda")}<br>
-      ${a(l.exam, "Ajouter l'examen du 24 janvier")}<br>
+      ${a(l.days, `Ajouter les ${s.days.length} journées à Google Agenda`)}<br>
+      ${l.exam ? `${a(l.exam, `Ajouter l'examen du ${escapeHtml(l.examShort ?? "")}`)}<br>` : ""}
       ${a(l.ics, "Autre agenda (Outlook, iPhone)")}</p>
       ${list(dayList)}
-      <p>Horaires de chaque journée : ${escapeHtml(s.hours)}. Si le lien n'ajoute que le 3 janvier, notez aussi le 10 et le 17.</p>
+      <p>Horaires de chaque journée : ${escapeHtml(s.hours)}. ${escapeHtml(remind)}</p>
       <p style="margin-bottom:4px;">La séance commence chez vous à :</p>
       ${list(s.localTimes)}
       <p>${escapeHtml(free)}</p>
@@ -187,7 +216,18 @@ export function icsFile(course: string): string {
   const s = SESSIONS[course];
   const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
   const first = s.days[0];
-  const nextDay = String(Number(s.exam.date) + 1);
+  const exam = s.exam
+    ? [
+        "BEGIN:VEVENT",
+        `UID:${course}-examen@nexo-skills.com`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${s.exam.date}`,
+        `DTEND;VALUE=DATE:${String(Number(s.exam.date) + 1)}`,
+        `SUMMARY:Examen ${s.title} (Nexo Skills)`,
+        "DESCRIPTION:Heure à confirmer.",
+        "END:VEVENT",
+      ]
+    : [];
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -202,14 +242,7 @@ export function icsFile(course: string): string {
     `SUMMARY:Formation ${s.title} (Nexo Skills)`,
     `DESCRIPTION:En ligne sur Google Meet. Lien envoyé le ${s.meetLinkDate}. Pause de 12h30 à 14h00 (heure du Maroc).`,
     "END:VEVENT",
-    "BEGIN:VEVENT",
-    `UID:${course}-examen@nexo-skills.com`,
-    `DTSTAMP:${stamp}`,
-    `DTSTART;VALUE=DATE:${s.exam.date}`,
-    `DTEND;VALUE=DATE:${nextDay}`,
-    `SUMMARY:Examen ${s.title} (Nexo Skills)`,
-    "DESCRIPTION:Heure à confirmer.",
-    "END:VEVENT",
+    ...exam,
     "END:VCALENDAR",
   ];
   return lines.join("\r\n") + "\r\n";
