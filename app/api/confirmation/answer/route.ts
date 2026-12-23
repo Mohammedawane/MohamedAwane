@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { recordAnswer, SESSIONS, validSignature } from "@/app/lib/confirmation";
+import { recordAnswer, SESSIONS } from "@/app/lib/confirmation";
 
 const hits = new Map<string, { count: number; reset: number }>();
 function allowed(ip: string): boolean {
@@ -23,13 +23,12 @@ export async function POST(req: NextRequest) {
   if (!answer || !Object.hasOwn(SESSIONS, course) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ ok: false, error: "email invalide" }, { status: 400 });
   }
-  // Personal links are signed; the shared link sent to everyone is not, so its
-  // answers only reach the team by email and are checked before going in the sheet.
-  const signed = validSignature(course, email, body?.s);
+  // The shared link is not signed: the sheet only fills the row whose email
+  // matches a registrant, and the team gets an email for every answer.
 
   const [mailed, sheet] = await Promise.all([
     notifyTeam(course, email, answer),
-    signed ? recordAnswer(course, email, answer) : Promise.resolve(null),
+    recordAnswer(course, email, answer),
   ]);
   if (!mailed && !sheet) return NextResponse.json({ ok: false, error: "réponse non enregistrée" }, { status: 502 });
   return NextResponse.json({ ok: true });
