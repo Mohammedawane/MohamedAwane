@@ -5,7 +5,7 @@ export function englishConfirmationEmail(course: unknown, name: string) {
   if (course !== "anglais-individuel") return null;
   const lines = [
     "Votre demande pour 30 minutes d'anglais gratuites est bien reçue.",
-    "Nous vous écrivons sous 24 h sur WhatsApp pour fixer l'heure avec vous. La séance se passe en ligne, avec un professeur pour vous seul. Elle sert à situer votre niveau et à comprendre votre besoin.",
+    "Nous vous écrivons sous 24 h sur WhatsApp pour fixer l'heure avec vous. La séance se passe en ligne et se concentre sur vous : nous parlons de votre objectif, nous situons votre niveau, puis nous vous proposons un plan de départ.",
     "Vous pouvez déjà nous envoyer vos disponibilités sur WhatsApp, au +212 788 521 630.",
   ];
   return {

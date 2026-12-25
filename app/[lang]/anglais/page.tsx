@@ -11,7 +11,7 @@ const WHATSAPP_URL =
 export async function generateMetadata() {
   const title = "Cours d'anglais individuel en ligne : 30 minutes gratuites | Nexo Skills";
   const description =
-    "Un professeur pour vous seul, deux séances d'une heure par semaine, un contenu adapté à votre besoin et à votre niveau. Essayez 30 minutes gratuitement.";
+    "Des séances d'anglais centrées sur vous et vos objectifs : deux séances par semaine, une heure par séance, à votre niveau. Essayez 30 minutes gratuitement.";
   return {
     title,
     description,
@@ -22,17 +22,23 @@ export async function generateMetadata() {
   };
 }
 
+const RHYTHM = [
+  { v: "2 séances", k: "par semaine" },
+  { v: "1 heure", k: "par séance" },
+  { v: "30 min", k: "d'essai gratuit" },
+];
+
 const TRIAL = [
-  { t: "Vous parlez", x: "Quelques questions simples, à votre rythme, pour situer votre niveau. Ce n'est pas un examen." },
-  { t: "Vous expliquez votre besoin", x: "Un poste, un voyage, des études, ou l'envie de parler sans bloquer." },
-  { t: "Vous repartez avec un plan", x: "Ce que vous travaillerez en premier, et le tarif. Vous décidez ensuite." },
+  { t: "Vous parlez de votre objectif", x: "Un poste à décrocher, des études, un voyage, ou l'envie de parler sans bloquer." },
+  { t: "Nous situons votre niveau", x: "Une conversation simple, à votre rythme. Ce n'est pas un examen." },
+  { t: "Vous recevez votre plan de départ", x: "Ce que vous travaillerez en premier, et le tarif. Vous décidez ensuite, librement." },
 ];
 
 const ADAPTED = [
-  { t: "Le vocabulaire", x: "Les mots de votre métier, de vos études ou de votre projet." },
-  { t: "Le rythme", x: "On ralentit sur ce qui bloque et on passe vite sur ce que vous savez déjà." },
-  { t: "Les exercices", x: "Dialogue, écoute, e-mail ou présentation : selon ce que vous devez savoir faire." },
-  { t: "La suite", x: "Votre besoin change ? Le programme change aussi." },
+  { t: "Le vocabulaire", x: "Vous apprenez les mots de votre métier, de vos études ou de votre projet." },
+  { t: "Le rythme", x: "Vous prenez le temps sur ce qui bloque et passez vite sur ce que vous savez déjà." },
+  { t: "Les exercices", x: "Vous vous entraînez sur vos vraies situations : un appel, un e-mail, un entretien, une présentation." },
+  { t: "Le programme", x: "Votre objectif change ? Les séances suivantes changent aussi." },
 ];
 
 const FAQ = [
@@ -43,6 +49,10 @@ const FAQ = [
   {
     q: "De quoi ai-je besoin pour suivre les cours ?",
     a: "D'un téléphone ou d'un ordinateur avec un micro, et d'une connexion internet qui permet un appel vidéo.",
+  },
+  {
+    q: "Quel est le rythme des cours ?",
+    a: "Deux séances par semaine, d'une heure chacune, soit huit séances sur quatre semaines.",
   },
   {
     q: "Comment sont fixés les horaires ?",
@@ -81,21 +91,19 @@ export default async function EnglishPage({ params }: { params: Promise<{ lang: 
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 md:py-16 lg:grid-cols-2 lg:gap-16">
             <div>
               <h1 className="text-balance text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl">
-                Un cours d&apos;anglais construit pour une seule personne : vous
+                Des séances d&apos;anglais centrées sur vous et vos objectifs
               </h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90">
-                Un professeur avec vous seul, en ligne, où que vous soyez en Afrique. Le contenu suit votre besoin et votre
-                niveau.
+                Réussir un entretien, parler au travail, étudier ou voyager : en cours individuel et en ligne, chaque séance
+                part de votre niveau et vous rapproche de votre but.
               </p>
-              <dl className="mt-8 grid max-w-md grid-cols-2 gap-6">
-                <div className="flex flex-col-reverse justify-end">
-                  <dt className="mt-1 text-base text-white/85">d&apos;essai gratuit</dt>
-                  <dd className="text-4xl font-extrabold text-teal-300">30 min</dd>
-                </div>
-                <div className="flex flex-col-reverse justify-end">
-                  <dt className="mt-1 text-base text-white/85">par semaine, en deux séances</dt>
-                  <dd className="text-4xl font-extrabold text-teal-300">2 heures</dd>
-                </div>
+              <dl className="mt-8 grid max-w-lg grid-cols-3 gap-4 sm:gap-6">
+                {RHYTHM.map((i) => (
+                  <div key={i.v} className="flex flex-col-reverse justify-end">
+                    <dt className="mt-1 text-sm text-white/85 sm:text-base">{i.k}</dt>
+                    <dd className="whitespace-nowrap text-xl font-extrabold text-teal-300 sm:text-3xl">{i.v}</dd>
+                  </div>
+                ))}
               </dl>
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a href="#inscription" className={cta}>Réserver ma séance gratuite</a>
@@ -111,7 +119,7 @@ export default async function EnglishPage({ params }: { params: Promise<{ lang: 
         <section className="bg-teal-100">
           <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:py-20 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
             <div>
-              <h2 className={h2}>Ce qui se passe pendant les 30 minutes</h2>
+              <h2 className={h2}>Vos 30 minutes gratuites, étape par étape</h2>
               <ol className="mt-8 space-y-6">
                 {TRIAL.map((s) => (
                   <li key={s.t} className="border-t-2 border-[#0f2f52] pt-4">
@@ -130,9 +138,9 @@ export default async function EnglishPage({ params }: { params: Promise<{ lang: 
         <section>
           <div className="mx-auto grid max-w-6xl gap-12 px-5 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
             <div>
-              <h2 className={h2}>Une heure entière d&apos;attention</h2>
+              <h2 className={h2}>Une heure pour vous, pas pour un groupe</h2>
               <p className="mt-4 text-base leading-relaxed text-gray-700">
-                Dans un groupe de dix, une heure partagée à parts égales donne six minutes à chacun. Ici, elle est pour vous.
+                Vous parlez, vous posez vos questions et vous êtes corrigé tout au long de la séance. Dans un groupe de dix, une heure partagée à parts égales ne laisse que six minutes à chacun.
               </p>
               <div className="mt-8 space-y-6">
                 <div>
@@ -146,7 +154,7 @@ export default async function EnglishPage({ params }: { params: Promise<{ lang: 
               </div>
             </div>
             <div>
-              <h2 className={h2}>Ce qui s&apos;adapte à vous</h2>
+              <h2 className={h2}>Tout part de votre besoin</h2>
               <dl className="mt-6 divide-y divide-gray-200">
                 {ADAPTED.map((a) => (
                   <div key={a.t} className="py-4 sm:grid sm:grid-cols-[9.5rem_1fr] sm:gap-4">
@@ -184,7 +192,7 @@ export default async function EnglishPage({ params }: { params: Promise<{ lang: 
 
         <section className="bg-[#0f2f52] text-white">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-14">
-            <h2 className={`${h2} max-w-2xl`}>Commencez par 30 minutes, puis décidez</h2>
+            <h2 className={`${h2} max-w-2xl`}>Parlez-nous de votre objectif, les 30 premières minutes sont gratuites</h2>
             <a href="#inscription" className={cta}>Réserver ma séance gratuite</a>
           </div>
         </section>
