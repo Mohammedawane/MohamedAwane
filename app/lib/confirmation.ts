@@ -238,15 +238,21 @@ export function icsFile(course: string): string {
   return lines.join("\r\n") + "\r\n";
 }
 
-/** Writes the answer into the participant's row. Returns null if the sheet failed. */
-export async function recordAnswer(course: string, email: string, answer: "oui" | "non") {
+/** Personal code of a short link (/r/<course>/<code>), computed by the sheet. */
+export const isShortCode = (code: unknown): code is string => typeof code === "string" && /^[0-9a-f]{12}$/.test(code);
+
+/** Writes the answer into the participant's row, found by email or by short-link
+ * code. Returns null if the sheet failed. */
+export async function recordAnswer(course: string, who: { email: string } | { code: string }, answer: "oui" | "non") {
   const url = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
   if (!url) return null;
   try {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "presence", course, email: email.trim().toLowerCase(), answer }),
+      // With a code, the email is a placeholder: a sheet script that does not know
+      // codes yet then finds nobody instead of filling an empty row.
+      body: JSON.stringify({ action: "presence", course, answer, ...("code" in who ? { code: who.code, email: "code" } : { email: who.email.trim().toLowerCase() }) }),
       signal: AbortSignal.timeout(25_000),
     });
     const result = await res.json().catch(() => null);
@@ -254,7 +260,7 @@ export async function recordAnswer(course: string, email: string, answer: "oui" 
       console.error("[confirmation] la feuille a refusé la réponse:", result?.error);
       return null;
     }
-    return result as { ok: true; found?: boolean };
+    return result as { ok: true; found?: boolean; email?: string };
   } catch (err) {
     console.error("[confirmation] feuille injoignable:", err);
     return null;

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { recordAnswer, SESSIONS } from "@/app/lib/confirmation";
+import { isShortCode, recordAnswer, SESSIONS } from "@/app/lib/confirmation";
 
 const hits = new Map<string, { count: number; reset: number }>();
 function allowed(ip: string): boolean {
@@ -20,7 +20,20 @@ export async function POST(req: NextRequest) {
   const course = String(body?.c ?? "");
   const email = String(body?.e ?? "").trim().toLowerCase().slice(0, 200);
   const answer = body?.r === "non" ? "non" : body?.r === "oui" ? "oui" : null;
-  if (!answer || !Object.hasOwn(SESSIONS, course) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!answer || !Object.hasOwn(SESSIONS, course)) {
+    return NextResponse.json({ ok: false, error: "demande invalide" }, { status: 400 });
+  }
+
+  // Short link: only the sheet knows whose code it is.
+  if (body?.k !== undefined) {
+    if (!isShortCode(body.k)) return NextResponse.json({ ok: false, error: "lien invalide" }, { status: 400 });
+    const row = await recordAnswer(course, { code: body.k }, answer);
+    if (!row?.found) return NextResponse.json({ ok: false, error: "réponse non enregistrée" }, { status: 502 });
+    await notifyTeam(course, row.email ?? "Un participant", answer).catch(() => false);
+    return NextResponse.json({ ok: true });
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ ok: false, error: "email invalide" }, { status: 400 });
   }
   // The shared link is not signed: the sheet only fills the row whose email
@@ -28,7 +41,7 @@ export async function POST(req: NextRequest) {
 
   const [mailed, sheet] = await Promise.all([
     notifyTeam(course, email, answer),
-    recordAnswer(course, email, answer),
+    recordAnswer(course, { email }, answer),
   ]);
   if (!mailed && !sheet) return NextResponse.json({ ok: false, error: "réponse non enregistrée" }, { status: 502 });
   return NextResponse.json({ ok: true });
@@ -44,7 +57,7 @@ async function notifyTeam(course: string, email: string, answer: "oui" | "non"):
     from: process.env.RESEND_FROM || "Nexo Skills <onboarding@resend.dev>",
     to: process.env.CONTACT_EMAIL ?? "info@nexo-skills.com",
     subject: `Présence ${label} : ${word} — ${email}`,
-    text: `${email} a répondu ${word} à l'email de confirmation de présence (${SESSIONS[course].title}).`,
+    text: `${email} a répondu ${word} à la demande de confirmation de présence (${SESSIONS[course].title}).`,
   });
   if (error) console.error("[confirmation] notification non envoyée:", error.message);
   return !error;

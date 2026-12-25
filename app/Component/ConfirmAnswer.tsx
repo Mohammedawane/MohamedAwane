@@ -8,7 +8,10 @@ type Props = {
   signature: string;
   /** Shared link: the participant types the email used to register. */
   askEmail: boolean;
-  answer: "oui" | "non";
+  /** Null: the participant chooses on the page. */
+  answer: "oui" | "non" | null;
+  /** Short link: personal code that stands for the email. */
+  code?: string;
   title: string;
   firstDay: string;
   /** Google Agenda link holding every training date. */
@@ -19,8 +22,9 @@ type State = "idle" | "sending" | "done" | "error";
 
 const WHATSAPP = "https://wa.me/212788521630";
 
-export default function ConfirmAnswer({ course, email, signature, askEmail, answer, title, firstDay, calendar }: Props) {
+export default function ConfirmAnswer({ course, email, signature, askEmail, answer: asked, code, title, firstDay, calendar }: Props) {
   const [state, setState] = useState<State>("idle");
+  const [answer, setAnswer] = useState(asked);
   const [typed, setTyped] = useState("");
   const started = useRef(false);
 
@@ -30,7 +34,7 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
       const res = await fetch("/api/confirmation/answer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ c: course, e: askEmail ? typed : email, s: signature, r }),
+        body: JSON.stringify(code ? { c: course, k: code, r } : { c: course, e: askEmail ? typed : email, s: signature, r }),
       });
       setState(res.ok ? "done" : "error");
     } catch {
@@ -42,18 +46,51 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
   // scanners of mail services, which do not run scripts, cannot confirm for the
   // participant. "No" always waits for a click.
   useEffect(() => {
-    if (answer !== "oui" || askEmail || started.current) return;
+    if (asked !== "oui" || askEmail || started.current) return;
     started.current = true;
     void send("oui");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Short link: nothing is recorded before a click on YES or NO.
+  if (!answer || (code && state === "sending")) {
+    const choose = (r: "oui" | "non") => {
+      setAnswer(r);
+      void send(r);
+    };
+    const label = (r: "oui" | "non", text: string) => (state === "sending" && answer === r ? "Envoi…" : text);
+    return (
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">Serez-vous présent(e) ?</h1>
+        <p className="mt-3 text-gray-700">
+          Première séance de la formation {title}, le <strong>{firstDay}</strong>. Elle est gratuite et sans engagement.
+        </p>
+        <button
+          type="button"
+          disabled={state === "sending"}
+          onClick={() => choose("oui")}
+          className="mt-6 w-full rounded-lg bg-green-700 px-6 py-4 text-lg font-bold text-white hover:bg-green-800 disabled:opacity-60"
+        >
+          {label("oui", "OUI, je serai présent(e)")}
+        </button>
+        <button
+          type="button"
+          disabled={state === "sending"}
+          onClick={() => choose("non")}
+          className="mt-3 w-full rounded-lg border border-gray-300 bg-white px-6 py-4 text-lg font-bold text-gray-800 hover:bg-gray-50 disabled:opacity-60"
+        >
+          {label("non", "NON, je ne pourrai pas")}
+        </button>
+      </div>
+    );
+  }
 
   if (state === "error") {
     return (
       <div role="alert">
         <h1 className="text-2xl font-bold text-gray-900">Votre réponse n&apos;a pas pu être enregistrée</h1>
         <p className="mt-3 text-gray-700">
-          Réessayez dans quelques minutes, ou répondez simplement à notre email. Vous pouvez aussi nous écrire sur{" "}
+          Réessayez dans quelques minutes, ou répondez simplement à notre message. Vous pouvez aussi nous écrire sur{" "}
           <a href={WHATSAPP} className="font-semibold text-teal-700 underline">WhatsApp</a>.
         </p>
         <button
