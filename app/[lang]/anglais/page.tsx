@@ -35,6 +35,7 @@ const TRIAL = [
 ];
 
 const ADAPTED = [
+  { t: "Les horaires", x: "Vous suivez vos séances sur un créneau compatible avec votre travail, vos études et votre famille." },
   { t: "Le vocabulaire", x: "Vous apprenez les mots de votre métier, de vos études ou de votre projet." },
   { t: "Le rythme", x: "Vous prenez le temps sur ce qui bloque et passez vite sur ce que vous savez déjà." },
   { t: "Les exercices", x: "Vous vous entraînez sur vos vraies situations : un appel, un e-mail, un entretien, une présentation." },
@@ -56,7 +57,7 @@ const FAQ = [
   },
   {
     q: "Comment sont fixés les horaires ?",
-    a: "Nous les choisissons avec vous sur WhatsApp, à l'heure de votre pays.",
+    a: "Vous nous donnez vos disponibilités sur WhatsApp, et nous cherchons avec vous un créneau adapté à votre vie professionnelle et personnelle, à l'heure de votre pays.",
   },
   {
     q: "Combien coûtent les cours ?",
@@ -105,7 +106,10 @@ export default async function EnglishPage({ params }: { params: Promise<{ lang: 
                   </div>
                 ))}
               </dl>
-              <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <p className="mt-6 max-w-xl text-lg font-semibold">
+                Un créneau horaire adapté à votre vie professionnelle et personnelle.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a href="#inscription" className={cta}>Réserver ma séance gratuite</a>
                 <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="py-3 text-base font-semibold underline underline-offset-4 hover:text-teal-200">
                   Poser une question sur WhatsApp
