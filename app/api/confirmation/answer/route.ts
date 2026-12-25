@@ -39,15 +39,14 @@ export async function POST(req: NextRequest) {
   // The shared link is not signed: the sheet only fills the row whose email
   // matches a registrant, and the team gets an email for every answer.
 
-  const [mailed, sheet] = await Promise.all([
-    notifyTeam(course, email, answer),
-    recordAnswer(course, { email }, answer),
-  ]);
-  if (!mailed && !sheet) return NextResponse.json({ ok: false, error: "réponse non enregistrée" }, { status: 502 });
+  const sheet = await recordAnswer(course, { email }, answer);
+  const mailed = await notifyTeam(course, email, answer, sheet?.found === false).catch(() => false);
+  // Same reply when the address is unknown: the page must not reveal who is registered.
+  if (!mailed && !sheet?.found) return NextResponse.json({ ok: false, error: "réponse non enregistrée" }, { status: 502 });
   return NextResponse.json({ ok: true });
 }
 
-async function notifyTeam(course: string, email: string, answer: "oui" | "non"): Promise<boolean> {
+async function notifyTeam(course: string, email: string, answer: "oui" | "non", unknown = false): Promise<boolean> {
   if (!process.env.RESEND_API_KEY) return false;
   const { Resend } = await import("resend");
   const resend = new Resend(process.env.RESEND_API_KEY);
@@ -56,8 +55,8 @@ async function notifyTeam(course: string, email: string, answer: "oui" | "non"):
   const { error } = await resend.emails.send({
     from: process.env.RESEND_FROM || "Nexo Skills <onboarding@resend.dev>",
     to: process.env.CONTACT_EMAIL ?? "info@nexo-skills.com",
-    subject: `Présence ${label} : ${word} — ${email}`,
-    text: `${email} a répondu ${word} à la demande de confirmation de présence (${SESSIONS[course].title}).`,
+    subject: `Présence ${label} : ${word} — ${email}${unknown ? " (email absent de la liste)" : ""}`,
+    text: `${email} a répondu ${word} à la demande de confirmation de présence (${SESSIONS[course].title}).${unknown ? "\n\nCette adresse n'est pas dans la feuille de suivi : la réponse n'y est pas notée. C'est sans doute une faute de frappe ou une autre adresse que celle de l'inscription." : ""}`,
   });
   if (error) console.error("[confirmation] notification non envoyée:", error.message);
   return !error;

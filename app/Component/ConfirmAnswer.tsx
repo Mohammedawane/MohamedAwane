@@ -27,6 +27,7 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
   const [answer, setAnswer] = useState(asked);
   const [typed, setTyped] = useState("");
   const started = useRef(false);
+  const form = useRef<HTMLFormElement>(null);
 
   async function send(r: "oui" | "non") {
     setState("sending");
@@ -52,9 +53,28 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The sheet may not know the typed address. The page never says so (it would
+  // reveal who is registered); it shows the address so a typo can be corrected.
+  const typedNote = askEmail && (
+    <p className="mt-6 text-sm text-gray-600">
+      Réponse envoyée pour <strong className="break-all">{typed.trim()}</strong>. Ce n&apos;est pas l&apos;adresse de votre inscription ?{" "}
+      <button
+        type="button"
+        onClick={() => {
+          setAnswer(asked);
+          setState("idle");
+        }}
+        className="font-semibold text-teal-700 underline"
+      >
+        Corriger l&apos;adresse
+      </button>
+    </p>
+  );
+
   // Short link: nothing is recorded before a click on YES or NO.
-  if (!answer || (code && state === "sending")) {
+  if (!answer || (!asked && state === "sending")) {
     const choose = (r: "oui" | "non") => {
+      if (form.current && !form.current.reportValidity()) return;
       setAnswer(r);
       void send(r);
     };
@@ -65,11 +85,29 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
         <p className="mt-3 text-gray-700">
           Première séance de la formation {title}, le <strong>{firstDay}</strong>. Elle est gratuite et sans engagement.
         </p>
+        {askEmail && (
+          <form ref={form} onSubmit={(e) => e.preventDefault()}>
+            <label htmlFor="email-inscription" className="mt-6 block text-sm font-medium text-gray-700">
+              1. Écrivez l&apos;adresse email de votre inscription
+            </label>
+            <input
+              id="email-inscription"
+              type="email"
+              required
+              autoComplete="email"
+              value={typed}
+              onChange={(e) => setTyped(e.target.value)}
+              placeholder="vous@exemple.com"
+              className="mt-1.5 w-full rounded-xl border border-gray-200 p-4 text-gray-900 outline-none focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+            />
+            <p className="mt-6 text-sm font-medium text-gray-700">2. Choisissez votre réponse</p>
+          </form>
+        )}
         <button
           type="button"
           disabled={state === "sending"}
           onClick={() => choose("oui")}
-          className="mt-6 w-full rounded-lg bg-green-700 px-6 py-4 text-lg font-bold text-white hover:bg-green-800 disabled:opacity-60"
+          className={`${askEmail ? "mt-1.5" : "mt-6"} w-full rounded-lg bg-green-700 px-6 py-4 text-lg font-bold text-white hover:bg-green-800 disabled:opacity-60`}
         >
           {label("oui", "OUI, je serai présent(e)")}
         </button>
@@ -149,6 +187,7 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
         <div role="status">
           <h1 className="text-2xl font-bold text-gray-900">C&apos;est noté</h1>
           <p className="mt-3 text-gray-700">Nous ne vous écrirons plus au sujet de cette formation. Merci de nous avoir prévenus.</p>
+          {typedNote}
         </div>
       );
     }
@@ -194,6 +233,7 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
       >
         📅 Ajouter les dates de la formation à mon agenda
       </a>
+      {typedNote}
     </div>
   );
 }
