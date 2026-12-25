@@ -1,5 +1,6 @@
 import { after, NextRequest, NextResponse } from "next/server";
 import { escapeHtml, isoConfirmationEmail } from "./iso-email";
+import { englishConfirmationEmail } from "./english-email";
 
 // Resend's shared test sender only delivers to the Resend account owner.
 // Set RESEND_FROM to an address on a verified domain to reach customers.
@@ -22,6 +23,7 @@ const COURSE_LABELS: Record<string, string> = {
   "iso-9001": "ISO 9001:2015 (liste d'attente)",
   "auditeur-interne-iso-9001": "Auditeur interne ISO 9001 (liste d'attente)",
   "responsable-hse": "Responsable HSE (liste d'attente)",
+  "anglais-individuel": "Anglais individuel (essai gratuit)",
 };
 
 async function appendToSheet(data: {
@@ -120,7 +122,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const confirmation = isoConfirmationEmail(course, String(name)) ?? {
+    const confirmation = isoConfirmationEmail(course, String(name)) ?? englishConfirmationEmail(course, String(name)) ?? {
       subject: "On a bien reçu votre message — Nexo Skills",
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;">
