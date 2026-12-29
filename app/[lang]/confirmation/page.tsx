@@ -42,6 +42,7 @@ export default async function ConfirmationPage({
               askEmail={!e}
               answer={r === "non" ? "non" : "oui"}
               title={SESSIONS[c].title}
+            paid={SESSIONS[c].paid}
               firstDay={SESSIONS[c].firstDay}
               calendar={l.calendar}
             />

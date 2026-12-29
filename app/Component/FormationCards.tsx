@@ -2,13 +2,13 @@ import { FORMATIONS } from "@/app/data/formations";
 
 export default function FormationCards({ lang }: { lang: string }) {
   return (
-    <div className="grid gap-6 md:grid-cols-2">
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {FORMATIONS.map((f) => (
         <article key={f.slug} className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
           <div className="bg-gradient-to-br from-[#0f2f52] via-[#1A4A7A] to-teal-700 p-6 text-white md:p-8">
             <p className="text-sm font-medium text-teal-100">{f.domain}</p>
             <h3 className="mt-1 text-2xl font-extrabold">{f.title}</h3>
-            <p className="mt-4 inline-block rounded-full bg-amber-500 px-4 py-1.5 text-xs font-bold">{f.free}</p>
+            <p className="mt-4 inline-block rounded-full bg-amber-500 px-4 py-1.5 text-xs font-bold">{f.badge}</p>
           </div>
 
           <div className="flex flex-1 flex-col p-6 md:p-8">

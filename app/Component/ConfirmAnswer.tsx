@@ -13,6 +13,8 @@ type Props = {
   /** Short link: personal code that stands for the email. */
   code?: string;
   title: string;
+  /** The training has no free first session. */
+  paid?: boolean;
   firstDay: string;
   /** Google Agenda link holding every training date. */
   calendar: string;
@@ -22,7 +24,7 @@ type State = "idle" | "sending" | "done" | "error";
 
 const WHATSAPP = "https://wa.me/212788521630";
 
-export default function ConfirmAnswer({ course, email, signature, askEmail, answer: asked, code, title, firstDay, calendar }: Props) {
+export default function ConfirmAnswer({ course, email, signature, askEmail, answer: asked, code, title, paid, firstDay, calendar }: Props) {
   const [state, setState] = useState<State>("idle");
   const [answer, setAnswer] = useState(asked);
   const [typed, setTyped] = useState("");
@@ -83,7 +85,7 @@ export default function ConfirmAnswer({ course, email, signature, askEmail, answ
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Serez-vous présent(e) ?</h1>
         <p className="mt-3 text-gray-700">
-          Première séance de la formation {title}, le <strong>{firstDay}</strong>. Elle est gratuite et sans engagement.
+          Première séance de la formation {title}, le <strong>{firstDay}</strong>.{!paid && " Elle est gratuite et sans engagement."}
         </p>
         {askEmail && (
           <form ref={form} onSubmit={(e) => e.preventDefault()}>

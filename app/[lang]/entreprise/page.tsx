@@ -6,9 +6,9 @@ import Footer from "@/app/Component/Footer";
 import EnterpriseForm from "@/app/Component/EnterpriseForm";
 import { FORMATIONS } from "@/app/data/formations";
 
-const TITLE = "Formations QHSE en entreprise : ISO 22000 et ISO 45001 | Nexo Skills";
+const TITLE = "Formations QHSE en entreprise : ISO 22000, ISO 45001 et ISO 9001 | Nexo Skills";
 const DESCRIPTION =
-  "Formez vos équipes à la sécurité des aliments (ISO 22000) et à la santé et sécurité au travail (ISO 45001). Formations en ligne, réponse sous 24 heures.";
+  "Formez vos équipes à la sécurité des aliments (ISO 22000), à la santé et sécurité au travail (ISO 45001) et à la qualité (ISO 9001). Formations en ligne, réponse sous 24 heures.";
 
 export const metadata: Metadata = {
   title: TITLE,

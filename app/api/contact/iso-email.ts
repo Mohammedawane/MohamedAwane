@@ -37,13 +37,60 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
+/** Sign-up to the paid ISO 9001 training: no free session, so payment confirms the place. */
+function iso9001Email(name: string) {
+  const whatsappUrl =
+    "https://wa.me/212788521630?text=" +
+    encodeURIComponent("Bonjour, je viens de m'inscrire à la formation ISO 9001:2026 et je souhaite les instructions de paiement.");
+  const dates = "dimanches 24 et 31 janvier 2027, de 10h00 à 12h30 et de 14h00 à 16h30 (heure du Maroc, GMT)";
+  const place = "en ligne, sur Google Meet. Nous vous enverrons le lien avant la première journée.";
+  const exam =
+    "L'examen a lieu le 7 février 2027. Les exigences de certification vous seront communiquées avant le début de la formation, conformément à la procédure d'Eco Responsables.";
+  const price = "1500 DH (environ 90 000 XOF, 338 000 CDF ou 1 310 000 GNF)";
+
+  return {
+    subject: "Votre inscription à la formation ISO 9001:2026",
+    text: `Bonjour ${name},
+
+Nous avons bien reçu votre inscription à la formation Lead Implementer ISO 9001:2026.
+
+Dates : ${dates}
+Lieu : ${place}
+
+${exam}
+
+La formation coûte ${price}, à régler par RIA ou MoneyGram. Votre place est confirmée à la réception du paiement.
+
+Pour recevoir les instructions de paiement, écrivez-nous sur WhatsApp :
+${whatsappUrl}
+
+À bientôt,
+L'équipe Nexo Skills
++212 788 521 630`,
+    html: `
+      <div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.6;color:#222222;">
+        <p>Bonjour ${escapeHtml(name)},</p>
+        <p>Nous avons bien reçu votre inscription à la formation Lead Implementer ISO 9001:2026.</p>
+        <p><strong>Dates :</strong> ${dates}<br>
+        <strong>Lieu :</strong> ${place}</p>
+        <p>${exam}</p>
+        <p>La formation coûte <strong>1500 DH</strong> (environ 90 000 XOF, 338 000 CDF ou 1 310 000 GNF), à régler par RIA ou MoneyGram. Votre place est confirmée à la réception du paiement.</p>
+        <p>Pour recevoir les instructions de paiement, <a href="${whatsappUrl}">écrivez-nous sur WhatsApp</a>.</p>
+        <p>À bientôt,<br>L'équipe Nexo Skills<br>+212 788 521 630</p>
+      </div>
+    `,
+  };
+}
+
 /**
- * Confirmation sent to people who book the free first session of an ISO course.
+ * Confirmation sent to people who book the free first session of an ISO course,
+ * or who sign up to ISO 9001, which has no free session.
  * Returns null for any other course.
  * Kept visually plain on purpose: buttons, price boxes and sales wording make
  * Gmail more likely to file it under Promotions.
  */
 export function isoConfirmationEmail(course: unknown, name: string) {
+  if (course === "iso-9001") return iso9001Email(name);
   const t = typeof course === "string" && Object.hasOwn(TRAININGS, course) ? TRAININGS[course] : null;
   if (!t) return null;
 

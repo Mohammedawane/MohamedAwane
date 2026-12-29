@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 };
 
 const ETAPES = [
-  { t: "Réservez votre place", x: "Choisissez votre formation et remplissez le formulaire. C'est gratuit et sans engagement." },
-  { t: "Essayez gratuitement", x: "Assistez au premier cours en direct sur Google Meet, puis décidez." },
-  { t: "Suivez la formation", x: "Trois jours de cours en ligne, depuis chez vous ou votre bureau." },
+  { t: "Réservez votre place", x: "Choisissez votre formation et remplissez le formulaire. Nous vous répondons sous 24 heures." },
+  { t: "Confirmez votre place", x: "ISO 22000 et ISO 45001 : essayez gratuitement le premier cours, puis décidez. ISO 9001 : réglez les frais." },
+  { t: "Suivez la formation", x: "Deux ou trois jours de cours en ligne, depuis chez vous ou votre bureau." },
   { t: "Passez l'examen", x: "En cas de réussite, le cabinet Eco Responsables délivre votre certificat." },
 ];
 
@@ -33,7 +33,7 @@ const PUBLIC = [
 const FAQ = [
   {
     q: "Le premier cours est-il vraiment gratuit ?",
-    a: "Oui. Pour l'ISO 22000, vous assistez gratuitement à la première séance du 3 janvier 2027, de 10h00 à 12h30. Pour l'ISO 45001, toute la journée du 9 janvier 2027 est gratuite, de 10h00 à 16h30. Les horaires sont à l'heure du Maroc.",
+    a: "Oui. Pour l'ISO 22000, vous assistez gratuitement à la première séance du 3 janvier 2027, de 10h00 à 12h30. Pour l'ISO 45001, toute la journée du 9 janvier 2027 est gratuite, de 10h00 à 16h30. Les horaires sont à l'heure du Maroc. La formation ISO 9001:2026 n'a pas de séance gratuite.",
   },
   {
     q: "Je n'habite pas au Maroc. Puis-je participer ?",
@@ -67,8 +67,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             Formez-vous au QHSE <span className="text-teal-300">et faites reconnaître vos compétences</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 md:text-lg">
-            Nos formations ISO 22000 et ISO 45001 se suivent en direct, en ligne, avec des formateurs experts du
-            métier. Le premier cours est gratuit : vous jugez par vous-même avant de payer.
+            Nos formations ISO 22000, ISO 45001 et ISO 9001 se suivent en direct, en ligne, avec des formateurs experts
+            du métier. Pour l&apos;ISO 22000 et l&apos;ISO 45001, le premier cours est gratuit.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#formations" className="rounded-lg bg-amber-500 px-6 py-3.5 text-sm font-bold shadow-lg transition hover:bg-amber-600">
@@ -93,7 +93,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
           <h2 id="prochainement" className="mt-14 scroll-mt-24 text-xl font-bold text-gray-900 md:text-2xl">Prochainement</h2>
           <p className="mb-6 mt-2 text-gray-600">Laissez vos coordonnées, nous vous écrirons dès l&apos;ouverture.</p>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-2">
             {UPCOMING.map((f) => (
               <article key={f.slug} className="flex flex-col rounded-2xl border border-gray-200 bg-white p-6">
                 <p className="text-sm font-medium text-teal-700">{f.domain}</p>

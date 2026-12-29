@@ -16,9 +16,11 @@ type Props = {
   name: string;
   /** What the visitor gets for free: a half-day session or a full day. */
   session?: "séance" | "journée";
+  /** Set for a training without a free session: the visitor signs up and pays. */
+  paid?: { price: string; equivalents: string };
 };
 
-export default function IsoTrainingForm({ course, name, session = "séance" }: Props) {
+export default function IsoTrainingForm({ course, name, session = "séance", paid }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
@@ -44,7 +46,7 @@ export default function IsoTrainingForm({ course, name, session = "séance" }: P
           course,
           country: get("country"),
           source: fromFacebook ? "Facebook" : "Site web",
-          message: `Réservation de la première ${session} gratuite\nPays : ${get("country")}`,
+          message: `${paid ? `Inscription à la formation (${paid.price})` : `Réservation de la première ${session} gratuite`}\nPays : ${get("country")}`,
         }),
       });
       if (!res.ok) {
@@ -53,7 +55,7 @@ export default function IsoTrainingForm({ course, name, session = "séance" }: P
         return;
       }
       setSent(true);
-      fbTrack("Lead", { content_name: course, content_category: "seance-gratuite" });
+      fbTrack("Lead", { content_name: course, content_category: paid ? "inscription" : "seance-gratuite" });
     } catch {
       setError("Une erreur est survenue. Réessayez ou contactez-nous sur WhatsApp.");
     } finally {
@@ -69,12 +71,12 @@ export default function IsoTrainingForm({ course, name, session = "séance" }: P
             <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
           </svg>
         </div>
-        <h3 className="mb-2 text-xl font-bold text-gray-900">Votre place est réservée !</h3>
+        <h3 className="mb-2 text-xl font-bold text-gray-900">{paid ? "Votre inscription est bien reçue !" : "Votre place est réservée !"}</h3>
         <p className="mb-6 text-sm leading-relaxed text-gray-600">
-          Merci. Nous vous contactons sous 24 h sur WhatsApp pour vous envoyer le lien de la première {session} gratuite. Un e-mail de confirmation vient aussi de vous être envoyé : pensez à regarder dans les onglets Promotions et Spam.
+          Merci. Nous vous contactons sous 24 h sur WhatsApp pour {paid ? "vous envoyer les instructions de paiement et confirmer votre place" : `vous envoyer le lien de la première ${session} gratuite`}. Un e-mail de confirmation vient aussi de vous être envoyé : pensez à regarder dans les onglets Promotions et Spam.
         </p>
         <a
-          href={`https://wa.me/212788521630?text=${encodeURIComponent(`Bonjour, je viens de réserver la ${session} gratuite ${name}.`)}`}
+          href={`https://wa.me/212788521630?text=${encodeURIComponent(paid ? `Bonjour, je viens de m'inscrire à la formation ${name}.` : `Bonjour, je viens de réserver la ${session} gratuite ${name}.`)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center rounded-lg bg-green-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-green-700"
@@ -92,11 +94,11 @@ export default function IsoTrainingForm({ course, name, session = "séance" }: P
   return (
     <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg">
       <div className="bg-gradient-to-r from-teal-500 to-[#1A4A7A] px-6 py-5 text-white">
-        <p className="text-xs font-bold uppercase tracking-wider text-teal-100">🎓 Certificat délivré par Eco Responsables</p>
-        <p className="mt-1 text-lg font-extrabold">Réservez votre 1ʳᵉ {session} gratuite</p>
+        <p className="text-xs font-bold uppercase tracking-wider text-teal-100">{paid ? "🎓 Formation certifiante" : "🎓 Certificat délivré par Eco Responsables"}</p>
+        <p className="mt-1 text-lg font-extrabold">{paid ? "Inscrivez-vous à la formation" : `Réservez votre 1ʳᵉ ${session} gratuite`}</p>
         <p className="mt-1 text-sm text-teal-50">
-          Puis 1450 DH si la formation vous convient
-          <span className="block text-xs text-teal-100">≈ 87 500 XOF · ≈ 344 000 CDF · ≈ 1 317 000 GNF</span>
+          {paid ? `${paid.price} la formation complète` : "Puis 1450 DH si la formation vous convient"}
+          <span className="block text-xs text-teal-100">{paid ? paid.equivalents : "≈ 87 500 XOF · ≈ 344 000 CDF · ≈ 1 317 000 GNF"}</span>
         </p>
       </div>
 
@@ -128,9 +130,9 @@ export default function IsoTrainingForm({ course, name, session = "séance" }: P
           disabled={loading}
           className="w-full rounded-lg bg-amber-500 px-4 py-4 text-base font-bold lg:py-3 text-white shadow transition hover:bg-amber-600 disabled:opacity-60"
         >
-          {loading ? "Envoi en cours…" : `Réserver ma ${session} gratuite`}
+          {loading ? "Envoi en cours…" : paid ? "Je m'inscris" : `Réserver ma ${session} gratuite`}
         </button>
-        <p className="text-center text-xs text-gray-500">Gratuit · Sans engagement · Réponse sous 24 h</p>
+        <p className="text-center text-xs text-gray-500">{paid ? "Paiement par RIA ou MoneyGram · Réponse sous 24 h" : "Gratuit · Sans engagement · Réponse sous 24 h"}</p>
         <p className="text-center text-xs text-gray-500">
           Une question ?{" "}
           <a href="https://wa.me/212788521630" target="_blank" rel="noopener noreferrer" className="font-semibold text-green-700 hover:underline">

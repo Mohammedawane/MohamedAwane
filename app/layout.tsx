@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const TITLE = "Formations QHSE en ligne : ISO 22000 et ISO 45001 | Nexo Skills";
+const TITLE = "Formations QHSE en ligne : ISO 22000, ISO 45001 et ISO 9001 | Nexo Skills";
 const DESCRIPTION =
-  "Formations QHSE en direct et en ligne : ISO 22000 (sécurité des aliments) et ISO 45001 (santé et sécurité au travail). Premier cours gratuit, certificat délivré par Eco Responsables après réussite de l'examen.";
+  "Formations QHSE en direct et en ligne : ISO 22000 (sécurité des aliments), ISO 45001 (santé et sécurité au travail) et ISO 9001:2026 (qualité). Certificat délivré par Eco Responsables après réussite de l'examen.";
 
 export const metadata: Metadata = {
   title: TITLE,

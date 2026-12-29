@@ -42,7 +42,7 @@ type Session = {
   subject: string;
   /** First day, used for the free session sentence. */
   firstDay: string;
-  /** Training days, in UTC (Morocco is UTC+1 in January). */
+  /** Training days, in UTC. Morocco has been on GMT all year since 20/09/2026. */
   days: { label: string; start: string; end: string }[];
   /** Separate exam day; omitted when the exam takes place on the last training day. */
   exam?: { label: string; date: string; short: string };
@@ -50,6 +50,8 @@ type Session = {
   localTimes: string[];
   meetLinkDate: string;
   price: string;
+  /** No free first session: the place is confirmed by the payment. */
+  paid?: boolean;
 };
 
 export const SESSIONS: Record<string, Session> = {
@@ -89,6 +91,25 @@ export const SESSIONS: Record<string, Session> = {
     ],
     meetLinkDate: "8 janvier",
     price: "1 450 DH",
+  },
+  "iso-9001": {
+    title: "Lead Implementer ISO 9001:2026",
+    subject: "ISO 9001:2026 : bloquez le 24 janvier",
+    firstDay: "dimanche 24 janvier 2027",
+    days: [
+      { label: "Dimanche 24 janvier : jour 1", start: "20270124T100000Z", end: "20270124T163000Z" },
+      { label: "Dimanche 31 janvier : jour 2", start: "20270131T100000Z", end: "20270131T163000Z" },
+    ],
+    exam: { label: "Dimanche 7 février : examen (heure à confirmer)", date: "20270207", short: "7 février" },
+    hours: "10h00 – 12h30, puis 14h00 – 16h30 (heure du Maroc)",
+    localTimes: [
+      "10h00 : Maroc, Sénégal, Mali, Guinée, Burkina Faso, Côte d'Ivoire, Togo, Mauritanie",
+      "11h00 : Bénin, Niger, Cameroun, Gabon, Congo, Tchad, RD Congo (Kinshasa et ouest)",
+      "12h00 : RD Congo (Lubumbashi, Goma, Kasaï et est)",
+    ],
+    meetLinkDate: "23 janvier",
+    price: "1 500 DH",
+    paid: true,
   },
 };
 
@@ -154,8 +175,12 @@ export function confirmationEmail(course: string, name: string, email: string) {
   const s = SESSIONS[course];
   const l = links(course, email);
   const hello = name.trim() ? `Bonjour ${name.trim()},` : "Bonjour,";
-  const intro = `Merci pour votre inscription à la formation ${s.title}. Votre place est réservée pour la première séance gratuite, le ${s.firstDay} à partir de 10h00, heure du Maroc, en ligne sur Google Meet.`;
-  const free = `Vous ne payez rien avant cette première séance. Vous découvrez le formateur et sa méthode, puis vous décidez de continuer ou non. La formation complète coûte ${s.price}.`;
+  const intro = s.paid
+    ? `Merci pour votre inscription à la formation ${s.title}. Elle commence le ${s.firstDay} à partir de 10h00, heure du Maroc, en ligne sur Google Meet.`
+    : `Merci pour votre inscription à la formation ${s.title}. Votre place est réservée pour la première séance gratuite, le ${s.firstDay} à partir de 10h00, heure du Maroc, en ligne sur Google Meet.`;
+  const free = s.paid
+    ? `La formation coûte ${s.price}, à régler par RIA ou MoneyGram. Votre place est confirmée à la réception du paiement.`
+    : `Vous ne payez rien avant cette première séance. Vous découvrez le formateur et sa méthode, puis vous décidez de continuer ou non. La formation complète coûte ${s.price}.`;
   const dayList = [...s.days.map((d) => d.label), ...(s.exam ? [s.exam.label] : [])];
   const firstDate = dayOf(s.days[0].label);
   const others = s.days.slice(1).map((d) => dayOf(d.label).replace(/ janvier$/, ""));

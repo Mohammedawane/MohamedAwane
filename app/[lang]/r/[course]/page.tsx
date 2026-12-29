@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { course } = await params;
   if (!Object.hasOwn(SESSIONS, course)) return {};
   const title = "Serez-vous présent(e) ? Répondez OUI ou NON";
-  const description = `Première séance gratuite, ${SESSIONS[course].firstDay} : formation ${SESSIONS[course].title}.`;
+  const description = `Première séance${SESSIONS[course].paid ? "" : " gratuite"}, ${SESSIONS[course].firstDay} : formation ${SESSIONS[course].title}.`;
   return {
     title,
     description,
@@ -42,6 +42,7 @@ export default async function SharedAnswerPage({ params }: Props) {
             askEmail
             answer={null}
             title={SESSIONS[course].title}
+            paid={SESSIONS[course].paid}
             firstDay={SESSIONS[course].firstDay}
             calendar={calendarLinks(course).calendar}
           />

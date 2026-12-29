@@ -11,7 +11,8 @@ export type Formation = {
   dates: string;
   exam: string;
   price: string;
-  free: string;
+  /** Short highlight on the card: free first session, new version… */
+  badge: string;
   cta: string;
 };
 
@@ -27,7 +28,7 @@ export const FORMATIONS: Formation[] = [
     dates: "3, 10 et 17 janvier 2027",
     exam: "24 janvier 2027",
     price: "1450 DH",
-    free: "Première séance gratuite",
+    badge: "Première séance gratuite",
     cta: "Réserver ma séance gratuite",
   },
   {
@@ -41,7 +42,21 @@ export const FORMATIONS: Formation[] = [
     dates: "9, 16 et 23 janvier 2027",
     exam: "23 janvier 2027",
     price: "1450 DH",
-    free: "Première journée gratuite",
+    badge: "Première journée gratuite",
     cta: "Réserver ma journée gratuite",
+  },
+  {
+    slug: "iso-9001",
+    name: "ISO 9001",
+    domain: "Management de la qualité",
+    title: "Lead Implementer ISO 9001:2026",
+    description:
+      "Comprenez les exigences de la nouvelle version, ce qui change par rapport à 2015, et préparez la transition d'un système de management de la qualité.",
+    topics: ["Exigences de la version 2026", "Changements depuis 2015", "Plan de transition"],
+    dates: "24 et 31 janvier 2027",
+    exam: "7 février 2027",
+    price: "1500 DH",
+    badge: "Nouvelle version 2026",
+    cta: "Je m'inscris",
   },
 ];
