@@ -30,13 +30,6 @@ const INFOS = [
   { k: "Prix", v: "1500 DH" },
 ];
 
-const ISO_URL = "https://www.iso.org/quality-management/iso-9001-2026";
-
-const CHIFFRES = [
-  { n: "Septembre 2026", t: "publication de la nouvelle version de l'ISO 9001" },
-  { n: "3 ans", t: "pour faire passer un système certifié ISO 9001:2015 à la version 2026" },
-];
-
 const CHANGEMENTS = [
   { c: "Leadership (5.1)", t: "La direction doit promouvoir la culture qualité et un comportement éthique." },
   { c: "Politique qualité (5.2)", t: "Elle est reliée plus clairement au contexte et à l'orientation stratégique de l'organisme." },
@@ -208,26 +201,6 @@ export default async function Iso9001Page({ params }: { params: Promise<{ lang: 
               Poser une question sur WhatsApp
             </a>
           </div>
-        </div>
-      </section>
-
-      {/* Nouvelle version */}
-      <section className="bg-[#0b2440] text-white">
-        <div className="mx-auto max-w-6xl px-5 py-8 md:py-10">
-          <div className="grid gap-6 sm:grid-cols-2">
-            {CHIFFRES.map((c) => (
-              <div key={c.n} className="border-l-4 border-amber-500 pl-4">
-                <p className="text-3xl font-extrabold text-amber-400 md:text-4xl">{c.n}</p>
-                <p className="mt-1 text-sm text-white/85 md:text-base">{c.t}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-5 text-xs text-white/60">
-            Source :{" "}
-            <a href={ISO_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">
-              ISO, ISO 9001:2026
-            </a>
-          </p>
         </div>
       </section>
 
