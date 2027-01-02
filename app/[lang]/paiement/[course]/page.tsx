@@ -82,6 +82,17 @@ export default async function PaymentPage({ params }: { params: Promise<{ lang: 
             <h2 className="mt-6 font-bold text-gray-900">Payer par carte bancaire</h2>
             <p className="mt-1 text-sm text-gray-700">Visa ou Mastercard, paiement sécurisé par Stripe. Votre place est confirmée tout de suite.</p>
             <PayButton course={course} label={p.label} />
+            <p className="mt-5 text-center text-sm text-gray-600">
+              Vous avez des difficultés ?{" "}
+              <a
+                href={`https://wa.me/212788521630?text=${encodeURIComponent(`Bonjour, j'ai une difficulté pour payer la formation ${p.title}.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-green-700 underline hover:text-green-800"
+              >
+                Contactez-nous sur WhatsApp
+              </a>
+            </p>
 
           </div>
         </div>

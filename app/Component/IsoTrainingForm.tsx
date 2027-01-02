@@ -80,20 +80,17 @@ export default function IsoTrainingForm({ course, name, session = "séance", pai
             Payez maintenant par <strong>carte bancaire</strong> (Visa, Mastercard), en toute sécurité avec Stripe.
           </p>
           <PayButton course={course} label={paid.payLabel ?? paid.price} email={who.email} name={who.name} />
-          <div className="mt-5 border-t border-gray-100 pt-4">
-            <p className="text-sm leading-relaxed text-gray-700">
-              Pas de carte ? Payez par <strong>RIA</strong> ou <strong>MoneyGram</strong> : écrivez-nous sur WhatsApp et
-              nous vous envoyons les instructions.
-            </p>
+          <p className="mt-5 text-center text-sm text-gray-600">
+            Vous avez des difficultés ?{" "}
             <a
-              href={`https://wa.me/212788521630?text=${encodeURIComponent(`Bonjour, je viens de m'inscrire à la formation ${name} et je souhaite payer par RIA ou MoneyGram.`)}`}
+              href={`https://wa.me/212788521630?text=${encodeURIComponent(`Bonjour, j'ai une difficulté pour payer la formation ${name}.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex w-full items-center justify-center rounded-lg border-2 border-green-600 px-5 py-3 text-sm font-semibold text-green-700 transition hover:bg-green-50"
+              className="font-semibold text-green-700 underline hover:text-green-800"
             >
-              Payer par RIA ou MoneyGram (WhatsApp)
+              Contactez-nous sur WhatsApp
             </a>
-          </div>
+          </p>
         </div>
       </div>
     );
@@ -168,7 +165,7 @@ export default function IsoTrainingForm({ course, name, session = "séance", pai
         >
           {loading ? "Envoi en cours…" : paid ? "Je m'inscris" : `Réserver ma ${session} gratuite`}
         </button>
-        <p className="text-center text-xs text-gray-500">{paid ? "Étape suivante : paiement par carte, RIA ou MoneyGram" : "Gratuit · Sans engagement · Réponse sous 24 h"}</p>
+        <p className="text-center text-xs text-gray-500">{paid ? "Étape suivante : paiement sécurisé par carte bancaire" : "Gratuit · Sans engagement · Réponse sous 24 h"}</p>
         <p className="text-center text-xs text-gray-500">
           Une question ?{" "}
           <a href="https://wa.me/212788521630" target="_blank" rel="noopener noreferrer" className="font-semibold text-green-700 hover:underline">
