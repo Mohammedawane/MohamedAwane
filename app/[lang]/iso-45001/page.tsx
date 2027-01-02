@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { hasLocale } from "../dictionaries";
+import PayButton from "@/app/Component/PayButton";
 import Brand from "@/app/Component/Brand";
 import IsoTrainingForm from "@/app/Component/IsoTrainingForm";
 
@@ -143,7 +144,7 @@ const FAQ = [
   },
   {
     q: "Comment se fait le paiement ?",
-    a: "Par transfert d'argent via les agences RIA ou MoneyGram. Les coordonnées du bénéficiaire vous sont envoyées après votre inscription.",
+    a: "Par carte bancaire directement sur cette page (bouton « Payer par carte »), ou par transfert d'argent via les agences RIA ou MoneyGram : les coordonnées du bénéficiaire vous sont envoyées après votre inscription.",
   },
   {
     q: "Comment obtenir le certificat ?",
@@ -422,11 +423,15 @@ export default async function Iso45001Page({ params }: { params: Promise<{ lang:
                   <li>≈ 1 317 000 francs guinéens (GNF)</li>
                 </ul>
               </div>
-              <div className="rounded-2xl border border-gray-200 p-6">
+              <div id="paiement" className="scroll-mt-24 rounded-2xl border border-gray-200 p-6">
                 <h2 className="mb-3 text-lg font-bold text-gray-900">Paiement</h2>
                 <p className="text-sm leading-relaxed text-gray-700">
-                  Par transfert d&apos;argent via les agences <strong>RIA</strong> ou <strong>MoneyGram</strong>.
-                  Les coordonnées vous sont communiquées après votre inscription.
+                  Payez en ligne par <strong>carte bancaire</strong> (Visa, Mastercard), en toute sécurité avec Stripe.
+                </p>
+                <PayButton course="iso-45001" />
+                <p className="mt-4 text-sm leading-relaxed text-gray-700">
+                  Ou par transfert d&apos;argent via les agences <strong>RIA</strong> ou <strong>MoneyGram</strong> : les
+                  coordonnées vous sont communiquées après votre inscription.
                 </p>
               </div>
             </div>
