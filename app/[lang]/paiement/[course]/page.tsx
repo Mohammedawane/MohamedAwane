@@ -45,7 +45,6 @@ export default async function PaymentPage({ params }: { params: Promise<{ lang: 
   const { lang, course } = await params;
   if (!hasLocale(lang) || !Object.hasOwn(PAGES, course)) notFound();
   const p = PAGES[course];
-  const whatsapp = `https://wa.me/212788521630?text=${encodeURIComponent(`Bonjour, je souhaite continuer la formation ${p.title} et payer par RIA ou MoneyGram.`)}`;
 
   return (
     <main className="min-h-screen bg-gray-50">
@@ -84,21 +83,6 @@ export default async function PaymentPage({ params }: { params: Promise<{ lang: 
             <p className="mt-1 text-sm text-gray-700">Visa ou Mastercard, paiement sécurisé par Stripe. Votre place est confirmée tout de suite.</p>
             <PayButton course={course} label={p.label} />
 
-            <div className="mt-6 border-t border-gray-100 pt-5">
-              <h2 className="font-bold text-gray-900">Pas de carte ?</h2>
-              <p className="mt-1 text-sm text-gray-700">
-                Payez par <strong>RIA</strong> ou <strong>MoneyGram</strong> : écrivez-nous sur WhatsApp et nous vous
-                envoyons les instructions.
-              </p>
-              <a
-                href={whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex w-full items-center justify-center rounded-lg border-2 border-green-600 px-5 py-3 text-sm font-semibold text-green-700 transition hover:bg-green-50"
-              >
-                Payer par RIA ou MoneyGram (WhatsApp)
-              </a>
-            </div>
           </div>
         </div>
       </div>
