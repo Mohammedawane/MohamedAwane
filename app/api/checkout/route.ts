@@ -29,10 +29,15 @@ export async function POST(req: NextRequest) {
   const s = await stripe();
   if (!s) return NextResponse.redirect(back, 303);
 
+  // Prefilled when the visitor comes from the registration form.
+  const email = String(form?.get("email") ?? "").trim().slice(0, 200);
+  const name = String(form?.get("name") ?? "").trim().slice(0, 120);
+
   try {
     const session = await s.checkout.sessions.create({
       mode: "payment",
       locale: "fr",
+      ...(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? { customer_email: email } : {}),
       line_items: [
         {
           quantity: 1,
@@ -44,7 +49,7 @@ export async function POST(req: NextRequest) {
           key: "participant",
           label: { type: "custom", custom: "Nom complet du participant" },
           type: "text",
-          text: { maximum_length: 120 },
+          text: { maximum_length: 120, ...(name ? { default_value: name } : {}) },
         },
       ],
       phone_number_collection: { enabled: true },

@@ -59,9 +59,10 @@ Lieu : ${place}
 
 ${exam}
 
-La formation coûte ${price}, à régler par RIA ou MoneyGram. Votre place est confirmée à la réception du paiement.
+La formation coûte ${price}. Votre place est confirmée à la réception du paiement.
 
-Pour recevoir les instructions de paiement, écrivez-nous sur WhatsApp :
+Payer par carte bancaire : https://www.nexo-skills.com/fr/iso-9001#paiement
+Payer par RIA ou MoneyGram : écrivez-nous sur WhatsApp pour recevoir les instructions :
 ${whatsappUrl}
 
 À bientôt,
@@ -74,8 +75,9 @@ L'équipe Nexo Skills
         <p><strong>Dates :</strong> ${dates}<br>
         <strong>Lieu :</strong> ${place}</p>
         <p>${exam}</p>
-        <p>La formation coûte <strong>1500 DH</strong> (environ 90 000 XOF, 338 000 CDF ou 1 310 000 GNF), à régler par RIA ou MoneyGram. Votre place est confirmée à la réception du paiement.</p>
-        <p>Pour recevoir les instructions de paiement, <a href="${whatsappUrl}">écrivez-nous sur WhatsApp</a>.</p>
+        <p>La formation coûte <strong>1500 DH</strong> (environ 90 000 XOF, 338 000 CDF ou 1 310 000 GNF), Votre place est confirmée à la réception du paiement.</p>
+        <p><a href="https://www.nexo-skills.com/fr/iso-9001#paiement"><strong>Payer par carte bancaire</strong></a><br>
+        Payer par RIA ou MoneyGram : <a href="${whatsappUrl}">écrivez-nous sur WhatsApp</a> pour recevoir les instructions.</p>
         <p>À bientôt,<br>L'équipe Nexo Skills<br>+212 788 521 630</p>
       </div>
     `,

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { fbTrack } from "./FacebookPixel";
+import PayButton from "./PayButton";
 
 const COUNTRIES = [
   "Maroc", "Sénégal", "Côte d'Ivoire", "Mali", "Burkina Faso", "Guinée",
@@ -17,13 +18,14 @@ type Props = {
   /** What the visitor gets for free: a half-day session or a full day. */
   session?: "séance" | "journée";
   /** Set for a training without a free session: the visitor signs up and pays. */
-  paid?: { price: string; equivalents: string };
+  paid?: { price: string; equivalents: string; payLabel?: string };
 };
 
 export default function IsoTrainingForm({ course, name, session = "séance", paid }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [who, setWho] = useState({ name: "", email: "" });
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -54,6 +56,7 @@ export default function IsoTrainingForm({ course, name, session = "séance", pai
         setError(data.error ?? "Une erreur est survenue. Réessayez.");
         return;
       }
+      setWho({ name: get("name"), email: get("email") });
       setSent(true);
       fbTrack("Lead", { content_name: course, content_category: paid ? "inscription" : "seance-gratuite" });
     } catch {
@@ -61,6 +64,39 @@ export default function IsoTrainingForm({ course, name, session = "séance", pai
     } finally {
       setLoading(false);
     }
+  }
+
+  // Paid training: the payment step follows the registration right away.
+  if (sent && paid) {
+    return (
+      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg">
+        <div className="bg-gradient-to-r from-teal-500 to-[#1A4A7A] px-6 py-5 text-white">
+          <p className="text-xs font-bold uppercase tracking-wider text-teal-100">✓ Étape 1 : inscription reçue</p>
+          <p className="mt-1 text-lg font-extrabold">Étape 2 : réglez votre formation</p>
+          <p className="mt-1 text-sm text-teal-50">{paid.price} · votre place est confirmée à la réception du paiement</p>
+        </div>
+        <div className="p-6 lg:p-5">
+          <p className="text-sm leading-relaxed text-gray-700">
+            Payez maintenant par <strong>carte bancaire</strong> (Visa, Mastercard), en toute sécurité avec Stripe.
+          </p>
+          <PayButton course={course} label={paid.payLabel ?? paid.price} email={who.email} name={who.name} />
+          <div className="mt-5 border-t border-gray-100 pt-4">
+            <p className="text-sm leading-relaxed text-gray-700">
+              Pas de carte ? Payez par <strong>RIA</strong> ou <strong>MoneyGram</strong> : écrivez-nous sur WhatsApp et
+              nous vous envoyons les instructions.
+            </p>
+            <a
+              href={`https://wa.me/212788521630?text=${encodeURIComponent(`Bonjour, je viens de m'inscrire à la formation ${name} et je souhaite payer par RIA ou MoneyGram.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex w-full items-center justify-center rounded-lg border-2 border-green-600 px-5 py-3 text-sm font-semibold text-green-700 transition hover:bg-green-50"
+            >
+              Payer par RIA ou MoneyGram (WhatsApp)
+            </a>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (sent) {
@@ -132,7 +168,7 @@ export default function IsoTrainingForm({ course, name, session = "séance", pai
         >
           {loading ? "Envoi en cours…" : paid ? "Je m'inscris" : `Réserver ma ${session} gratuite`}
         </button>
-        <p className="text-center text-xs text-gray-500">{paid ? "Paiement par RIA ou MoneyGram · Réponse sous 24 h" : "Gratuit · Sans engagement · Réponse sous 24 h"}</p>
+        <p className="text-center text-xs text-gray-500">{paid ? "Étape suivante : paiement par carte, RIA ou MoneyGram" : "Gratuit · Sans engagement · Réponse sous 24 h"}</p>
         <p className="text-center text-xs text-gray-500">
           Une question ?{" "}
           <a href="https://wa.me/212788521630" target="_blank" rel="noopener noreferrer" className="font-semibold text-green-700 hover:underline">

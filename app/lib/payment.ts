@@ -14,6 +14,12 @@ export const PAYABLE: Record<string, { name: string; amount: number; currency: s
     currency: "mad",
     label: "1 450 DH",
   },
+  "iso-9001": {
+    name: "Formation Lead Implementer ISO 9001:2026 – Janvier 2027",
+    amount: 150000,
+    currency: "mad",
+    label: "1 500 DH",
+  },
   "iso-45001": {
     name: "Formation ISO 45001:2018 – Janvier 2027",
     amount: 145000,

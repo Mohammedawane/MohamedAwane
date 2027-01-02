@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "../dictionaries";
 import Brand from "@/app/Component/Brand";
 import IsoTrainingForm from "@/app/Component/IsoTrainingForm";
+import PayButton from "@/app/Component/PayButton";
 
 const PHONE_DISPLAY = "+212 788 521 630";
 const WHATSAPP_URL =
@@ -39,7 +40,7 @@ const CHANGEMENTS = [
 
 const ETAPES = [
   { d: "Aujourd'hui", t: "Inscrivez-vous", x: "Remplissez le formulaire. Nous vous envoyons les instructions de paiement sur WhatsApp." },
-  { d: "Avant le 24 janvier", t: "Réglez les frais", x: "1500 DH par RIA ou MoneyGram, pour confirmer votre place." },
+  { d: "Avant le 24 janvier", t: "Réglez les frais", x: "1500 DH par carte bancaire, RIA ou MoneyGram, pour confirmer votre place." },
   { d: "24 et 31 janvier", t: "Formez-vous", x: "Deux dimanches en direct sur Google Meet, depuis chez vous ou votre bureau." },
   { d: "7 février", t: "Passez l'examen", x: "La certification suit la procédure d'Eco Responsables." },
 ];
@@ -347,11 +348,15 @@ export default async function Iso9001Page({ params }: { params: Promise<{ lang: 
                   <li>≈ 1 310 000 francs guinéens (GNF)</li>
                 </ul>
               </div>
-              <div className="rounded-2xl border border-gray-200 p-6">
+              <div id="paiement" className="scroll-mt-24 rounded-2xl border border-gray-200 p-6">
                 <h2 className="mb-3 text-lg font-bold text-gray-900">Paiement</h2>
                 <p className="text-sm leading-relaxed text-gray-700">
-                  Par transfert d&apos;argent via les agences <strong>RIA</strong> ou <strong>MoneyGram</strong>.
-                  Les coordonnées vous sont communiquées après votre inscription.
+                  Payez en ligne par <strong>carte bancaire</strong> (Visa, Mastercard), en toute sécurité avec Stripe.
+                </p>
+                <PayButton course="iso-9001" label="1 500 DH" />
+                <p className="mt-4 text-sm leading-relaxed text-gray-700">
+                  Ou par transfert d&apos;argent via les agences <strong>RIA</strong> ou <strong>MoneyGram</strong> : les
+                  coordonnées vous sont communiquées après votre inscription.
                 </p>
               </div>
             </div>
@@ -404,7 +409,7 @@ export default async function Iso9001Page({ params }: { params: Promise<{ lang: 
             <IsoTrainingForm
               course="iso-9001"
               name="ISO 9001:2026"
-              paid={{ price: "1500 DH", equivalents: "≈ 90 000 XOF · ≈ 338 000 CDF · ≈ 1 310 000 GNF" }}
+              paid={{ price: "1500 DH", payLabel: "1 500 DH", equivalents: "≈ 90 000 XOF · ≈ 338 000 CDF · ≈ 1 310 000 GNF" }}
             />
           </div>
         </div>
